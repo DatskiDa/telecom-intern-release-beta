@@ -1,0 +1,189 @@
+.sunday-evening {
+  height: 100dvh;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.sunday-evening__student {
+  position: absolute;
+  image-rendering: pixelated;
+  transform: translateX(-50%);
+  width: 20%;
+  left: 40.5%;
+  top: 25%;
+}
+
+.sunday-evening__chair {
+  pointer-events: none;
+  clip-path: polygon(36.1% 44.6%, 41.5% 44.6%, 42% 58.8%, 38.3% 58.5%, 36.2% 57%, 35.9% 53%);
+}
+
+.sunday-evening__wake {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: clamp(12px, 3dvh, 32px);
+  transform: translateX(-50%);
+}
+
+.sunday-evening__student[data-writing='true'] {
+  animation: sunday-writing 1.05s steps(2, end) infinite alternate;
+  transform-origin: 50% 77%;
+}
+
+.sunday-evening__notebook,
+.sunday-evening__desk-phone {
+  position: absolute;
+  top: 43.5%;
+  height: 2%;
+  border: 1px solid #201923;
+}
+
+.sunday-evening__notebook {
+  left: 41%;
+  width: 4.5%;
+  background: linear-gradient(90deg, #eddcc2 48%, #b39a7b 48% 52%, #eddcc2 52%);
+}
+
+.sunday-evening__desk-phone {
+  left: 47.8%;
+  width: 2.4%;
+  background: #292e3d;
+  box-shadow: inset 0 1px #78819b;
+}
+
+.sunday-evening__desk-phone[data-vibrating='true'] {
+  animation: sunday-vibration .75s steps(2, end) infinite;
+}
+
+.sunday-evening__notification {
+  position: absolute;
+  z-index: 95;
+  left: 52.5%;
+  top: 27%;
+  display: grid;
+  gap: .3rem;
+  justify-items: start;
+  max-width: 45%;
+}
+
+.sunday-evening__fade {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  pointer-events: none;
+  background: #080a10;
+  animation: sunday-scene-fade .65s ease-in-out both;
+}
+
+.sunday-evening[data-paused='true'] :is(.sunday-evening__student, .sunday-evening__desk-phone, .sunday-evening__fade) {
+  animation-play-state: paused;
+}
+
+@keyframes sunday-writing { to { transform: translateX(-50%) rotate(2deg); } }
+@keyframes sunday-vibration {
+  0%, 60%, 100% { transform: none; }
+  20%, 45% { transform: translateX(1px); }
+  35% { transform: translateX(-1px); }
+}
+.sunday-evening__fade[data-direction='out'] {
+  animation-direction: reverse;
+}
+
+@keyframes sunday-scene-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunday-evening__student,
+  .sunday-evening__desk-phone { animation: none; }
+  .sunday-evening__fade { animation-duration: 1ms; }
+}
+
+.work-task {
+  position: relative;
+}
+
+.work-task__action {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(12px, 3dvh, 32px);
+  transform: translateX(-50%);
+}
+
+.morning-weekend.work-morning-title {
+  animation: none;
+}
+
+.work-morning-title > div {
+  animation: work-morning-title 2.1s ease-in-out both;
+}
+
+.work-morning-title[data-paused='true'] > div {
+  animation-play-state: paused;
+}
+
+.work-morning-title h1,
+.work-morning-title p {
+  margin: 0;
+}
+
+.work-morning-title p {
+  margin-top: .65em;
+}
+
+@keyframes work-morning-title {
+  0%, 100% { opacity: 0; }
+  24%, 76% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-morning-title > div { animation: none; }
+}
+
+.morning-weekend.workday-title {
+  flex: 1;
+  background: #000;
+  animation: none;
+}
+
+.workday-title > h1 {
+  animation: morning-weekend-in .4s ease-out both;
+}
+
+.workday-title[data-paused="true"] > h1 { animation-play-state: paused; }
+
+.workday-fade {
+  background: #000;
+  animation: office-door-fade var(--desk-transition-duration) ease-in-out both;
+}
+
+:is([data-paused="true"], [data-breathing-paused="true"]) > .workday-fade {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workday-fade, .workday-title > h1 { animation-duration: 1ms; }
+}
+
+:is(.monday-lobby, .tuesday-lounge, [data-monday-briefing="true"], [data-workday-conversation="true"])
+  .morning-scene__thought[data-speaker="true"],
+.morning-scene__thought[aria-label="Разговор о втором дне"] {
+  height: auto;
+  max-height: min(10rem, 34dvh);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+
+  strong { grid-area: 1 / 1 / 2 / -1; }
+
+  p {
+    grid-area: 2 / 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  button {
+    grid-area: 2 / 2;
+    align-self: end;
+  }
+}

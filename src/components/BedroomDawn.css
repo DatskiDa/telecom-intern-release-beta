@@ -1,0 +1,122 @@
+.bedroom-dawn__window {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  --dawn-sky: linear-gradient(180deg, #25395d 4%, #3d5781 15%, #9e6d70 28%);
+}
+.bedroom-dawn__window::before,
+.bedroom-dawn__window::after,
+.bedroom-dawn__window span {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dawn-sky);
+}
+/* Glass cutouts use the 320 × 160 bedroom artwork, including the hanging lamp silhouette. */
+.bedroom-dawn__window::before { clip-path: polygon(39.375% 5%, 46.5625% 5%, 46.5625% 5.625%, 45.9375% 5.625%, 45.9375% 6.875%, 45.3125% 6.875%, 45.3125% 8.125%, 45% 8.125%, 45% 9.375%, 44.375% 9.375%, 44.375% 12.5%, 45.3125% 12.5%, 45.3125% 13.125%, 46.25% 13.125%, 46.25% 13.75%, 47.1875% 13.75%, 47.1875% 14.375%, 48.125% 14.375%, 48.125% 15.625%, 49.375% 15.625%, 49.375% 16.25%, 51.25% 16.25%, 51.25% 15.625%, 52.1875% 15.625%, 52.1875% 14.375%, 52.5% 14.375%, 52.5% 13.75%, 53.75% 13.75%, 53.75% 13.125%, 54.6875% 13.125%, 54.6875% 12.5%, 55.3125% 12.5%, 55.3125% 20.625%, 52.1875% 20.625%, 52.1875% 21.875%, 51.25% 21.875%, 51.25% 25%, 49.375% 25%, 49.375% 23.125%, 48.75% 23.125%, 48.75% 23.75%, 46.5625% 23.75%, 46.5625% 27.5%, 45% 27.5%, 45% 18.75%, 42.5% 18.75%, 42.5% 18.125%, 41.5625% 18.125%, 41.5625% 18.75%, 39.375% 18.75%); }
+.bedroom-dawn__window::after { clip-path: polygon(55.9375% 5%, 61.5625% 5%, 61.5625% 12.5%, 55.9375% 12.5%); }
+.bedroom-dawn__lower-pane { clip-path: polygon(55.9375% 13.75%, 61.5625% 13.75%, 61.5625% 20%, 59.375% 20%, 59.375% 20.625%, 57.8125% 20.625%, 57.8125% 23.125%, 55.9375% 23.125%); }
+.bedroom-dawn__lamp-gap { clip-path: polygon(52.5% 5%, 55.3125% 5%, 55.3125% 11.25%, 55% 11.25%, 55% 9.375%, 54.6875% 9.375%, 54.6875% 8.125%, 54.375% 8.125%, 54.375% 7.5%, 53.75% 7.5%, 53.75% 6.25%, 53.125% 6.25%, 53.125% 5.625%, 52.5% 5.625%); }
+.bedroom-dawn__ceiling-lamp {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.bedroom-dawn__ceiling-lamp::before,
+.bedroom-dawn__ceiling-lamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.bedroom-dawn__ceiling-lamp::before {
+  background: var(--morning-background) 0 0 / 100% 100% no-repeat;
+  filter: brightness(calc(.27 + var(--lamp-dawn) * .05)) saturate(.36);
+}
+.bedroom-dawn__ceiling-lamp::after {
+  /* Reflected sky touches the shade softly, with less light underneath it. */
+  opacity: var(--lamp-dawn);
+  background: radial-gradient(ellipse 8% 13% at 52% 7%, #9baac741, #8b98b21c 56%, transparent 96%),
+    linear-gradient(180deg, transparent 10%, #14172433 17%);
+}
+.bedroom-dawn__darkness {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  background: #080a15;
+  pointer-events: none;
+}
+.bedroom-dawn__fixture-correction {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: saturate(.45) brightness(.89);
+  mask-image: radial-gradient(ellipse 16% 21% at 33% 34%, #000 16%, transparent 100%),
+    radial-gradient(ellipse 12% 18% at 95% 43%, #000 12%, transparent 100%);
+}
+.bedroom-dawn__sunlight {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+.bedroom-dawn__daylight, .bedroom-dawn__shadows, .bedroom-dawn__dust-field {
+  position: absolute;
+  inset: 0;
+  opacity: var(--dawn-light);
+}
+/* Adjust the existing room colors so furniture and floor textures stay visible. */
+.bedroom-dawn__daylight {
+  backdrop-filter: brightness(1.44) saturate(.87);
+  background: radial-gradient(ellipse 37% 56% at 50% 26%, #99b7df16, transparent 89%);
+  mask-image: radial-gradient(ellipse 48% 76% at 50% 25%, #000 12%, #000c 36%, #0006 63%, transparent 96%);
+}
+.bedroom-dawn__shadows {
+  filter: blur(.55cqw);
+}
+.bedroom-dawn__shadows::before,
+.bedroom-dawn__shadows::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0d192433 64%, transparent 82%);
+}
+.bedroom-dawn__shadows::before {
+  /* Chair and desk leg shadows trail away from the window along the floor. */
+  clip-path: polygon(38.5% 65%, 44% 65%, 47% 75%, 29% 78%);
+}
+.bedroom-dawn__shadows::after {
+  clip-path: polygon(56.5% 69%, 57.6% 69%, 60% 79%, 57.5% 80%);
+}
+.bedroom-dawn__dust-field {
+  mask-image: radial-gradient(ellipse 24% 46% at 49% 43%, #000 10%, #000b 50%, transparent 97%);
+}
+.bedroom-dawn__clock {
+  position: absolute;
+  z-index: 8;
+  inset: 8% 7% auto auto;
+  display: grid;
+  justify-items: end;
+  gap: .25em;
+  padding: .4em .65em;
+  border: 1px solid #ddc09b77;
+  border-radius: .25em;
+  background: #151927e8;
+  color: #ffe8c6;
+  font: 700 clamp(.85rem, 3.5cqw, 2.8rem)/1.15 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.bedroom-dawn__clock span { font-size: .48em; }
+
+[data-bedroom-dawn='true'] {
+  --bedroom-background-filter: brightness(.59) saturate(.72) hue-rotate(15deg);
+}
+
+[data-bedroom-dawn='true'] :is(.dinner-scene__background, .room-lighting__patch) {
+  filter: var(--bedroom-background-filter);
+}

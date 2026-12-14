@@ -1,0 +1,501 @@
+.phone-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0;
+  color-scheme: light;
+  background: #f7f9fc;
+  color: #202a38;
+}
+
+.phone-browser__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: clamp(3px, 2cqw, 7px) clamp(5px, 3cqw, 10px);
+  background: #223044;
+  color: #e7edf5;
+}
+
+.phone-browser__toolbar button {
+  width: clamp(24px, 11cqw, 35px);
+  min-height: clamp(26px, 10cqw, 35px);
+  border: 0;
+  border-radius: 8px;
+  background: #34475c;
+  color: inherit;
+  font: 1.5rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.phone-browser__toolbar button:disabled { opacity: .42; cursor: default; }
+
+.phone-browser__address {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #637790;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #172436;
+  overflow-wrap: anywhere;
+  font: clamp(.65rem, 3.9cqw, .85rem)/1.35 system-ui, sans-serif;
+}
+
+.phone-browser__page {
+  padding: clamp(8px, 2vmin, 16px);
+  scrollbar-color: #889aaf transparent;
+}
+
+.phone-browser__page :is(section, article, header, details, ul, dl) { min-inline-size: 0; }
+.phone-browser__page :is(p, li, dd, summary, button) { overflow-wrap: anywhere; }
+
+.phone-browser__page .morning-phone__query,
+.phone-browser__page .morning-phone__listing {
+  border-color: #c3ceda;
+  background: #fff;
+}
+
+.phone-browser__page .morning-phone__query {
+  min-height: 1.4em;
+  border-radius: 15px;
+}
+
+.phone-browser__page .morning-phone__caret { background: #2e5b92; }
+.phone-browser__page .morning-phone__muted { color: #4b5e74; }
+.phone-browser__page .morning-phone__listing strong { color: #243f63; }
+
+.phone-browser__title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.phone-browser__title strong { font-size: 1.25rem; color: #315d98; }
+.phone-browser[data-site='hh.ru'] .phone-browser__title strong { color: #b51c38; }
+.phone-browser__title span { color: #50627a; font-size: .85rem; }
+
+.phone-browser__result {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid #c9d5e5;
+  border-left: 4px solid #608abd;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.phone-browser__result h3,
+.phone-browser__page .morning-phone__listing h3 { color: #233948; }
+
+.phone-browser__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 8px;
+  border-top: 1px solid #ccdae8;
+  background: #edf2f8;
+}
+
+.phone-browser__actions .morning-story-button {
+  min-height: clamp(28px, 12cqw, 42px);
+  background: #275b92;
+  border-color: #275b92;
+  color: #fff;
+}
+
+.phone-browser button:focus-visible { outline: 2px solid #086bc3; outline-offset: 2px; }
+
+/* Search has its own dark theme, including the surrounding browser controls. */
+.phone-browser[data-site='google.com'] {
+  color-scheme: dark;
+  color: #e7ecf2;
+  background: #1c212a;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__toolbar { background: #181c24; }
+.phone-browser[data-site='google.com'] .phone-browser__toolbar button { background: #252c36; }
+.phone-browser[data-site='google.com'] .phone-browser__address {
+  color: #eef0f6;
+  border-color: #ffffff21;
+  background: #2a323e;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__title {
+  display: grid;
+  gap: 1px;
+  padding-block: 4px;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__title strong {
+  color: #eef4f3;
+  font-size: clamp(1.05rem, 8cqw, 1.65rem);
+  letter-spacing: -.025em;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__title span { color: var(--phone-muted); }
+.phone-browser[data-site='google.com'] .morning-phone__query {
+  border-color: #465360;
+  border-radius: 16px;
+  background: #26303a;
+}
+
+.phone-browser[data-site='google.com'] .morning-phone__caret { background: #a7d8ce; }
+
+.phone-browser[data-site='google.com'] .phone-browser__result {
+  border: 1px solid #536a694d;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #263739, #242c36 65%);
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__result h3 { color: #e7f2ef; }
+.phone-browser[data-site='google.com'] .phone-browser__result .phone-browser__summary-label { color: var(--phone-accent); }
+.phone-browser__summary-label::before { content: '✦'; margin-inline-end: .45em; }
+
+.phone-browser[data-site='google.com'] .phone-browser__actions {
+  border-color: #ffffff17;
+  background: #181c24;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__actions .morning-story-button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--phone-accent);
+  color: #142a24;
+}
+
+.phone-browser__details summary {
+  padding: 6px 9px;
+  border: 1px solid #66728a;
+  border-radius: 12px;
+  color: #d3eee7;
+  cursor: pointer;
+}
+
+.phone-browser__details p { margin-block: 8px; }
+
+.phone-event {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.phone-event > header {
+  display: grid;
+  gap: 6px;
+  padding: clamp(9px, 6cqw, 20px);
+  border-radius: 12px;
+  background: #203d54;
+  color: #f7fbff;
+}
+
+.phone-event > header p { color: #bee8e0; }
+.phone-event h2 { font-size: clamp(.86rem, 7cqw, 1.4rem); line-height: 1.15; }
+.phone-event section h3 { color: #203d54; margin-block-end: 4px; }
+
+.phone-event dl {
+  margin: 0;
+  padding: clamp(8px, 5cqw, 14px);
+  border: 1px solid #c9d9e3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.phone-event dt { font-weight: 700; color: #254860; }
+.phone-event dd { margin: 0 0 .65em; }
+.phone-event dd:last-child { margin-bottom: 0; }
+
+.phone-browser__address {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.phone-browser__address::before {
+  content: '🔒';
+  font-size: 0.74em;
+  opacity: 0.72;
+  flex: none;
+}
+
+.phone-hh-search { display: grid; gap: 8px; }
+.phone-hh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.phone-hh-chips span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e9eff6;
+  color: #3a4f66;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.phone-hh-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1.5px solid #c5d1df;
+  border-radius: 10px;
+  background: #fff;
+  color: #5b6d82;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.phone-hh-input:hover:not(:disabled) { border-color: #bd2639; color: #202a38; }
+.phone-hh-input__icon { font-size: 1rem; color: #bd2639; }
+.phone-hh-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(24, 42, 68, 0.06);
+}
+.phone-hh-card__salary { font-size: 1.02em; color: #192638; }
+.phone-hh-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8em;
+  color: #4d6278;
+}
+.phone-hh-card__exp {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #edf3fa;
+  color: #2c4a6b;
+  font-weight: 600;
+}
+
+/* Calm typography & layered surfaces for Google search results */
+.phone-browser[data-site='google.com'] .morning-phone__query {
+  border-color: transparent;
+  background: #28313d;
+  color: #edf3f9;
+  padding: 9px 14px;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__result {
+  gap: 11px;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #223035 0%, #1f2732 62%);
+  color: #cfd9e3;
+  font-size: clamp(0.76rem, 3.8cqw, 0.9rem);
+  line-height: 1.54;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__result p {
+  margin: 0;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__result h3 {
+  margin: 0;
+  font-size: 0.96em;
+  color: #edf6f3;
+}
+
+.phone-browser__callout {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-left: 3px solid #6ec7aa;
+  border-radius: 10px;
+  background: rgba(110, 199, 170, 0.11);
+}
+
+.phone-browser__callout strong {
+  color: #a8f0d8;
+  font-weight: 700;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__details {
+  display: grid;
+  gap: 8px;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__details summary {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d6ede6;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__details summary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__details p {
+  color: #b8c7d6;
+  font-size: 0.94em;
+  padding-top: 2px;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__details ul {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 18px;
+  color: #dce6f0;
+}
+
+.phone-browser[data-site='google.com'] .phone-browser__details li::marker {
+  color: #6ec7aa;
+}
+
+/* Pin on-screen keyboard flush to the bottom in Google & hh.ru browser pages */
+.phone-browser__page:has(.morning-phone__keyboard) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.phone-browser__page .phone-hh-search:has(.morning-phone__keyboard),
+.phone-browser__page .morning-phone__typing {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-block-size: 0;
+  gap: 8px;
+}
+
+.phone-browser__page .morning-phone__typing > :not(.morning-phone__suggestions) { flex-shrink: 0; }
+.phone-browser__page .morning-phone__suggestions { flex: 1 1 auto; min-block-size: 0; }
+
+.phone-browser__page .morning-phone__keyboard {
+  margin-top: auto;
+  margin-inline: calc(-1 * clamp(8px, 2vmin, 16px));
+  padding: 8px 6px 10px;
+  border-radius: 0;
+  background: #141820;
+}
+
+/* Polished mobile event page (severnaya-set.example/vstrecha) */
+.phone-event {
+  display: grid;
+  gap: 14px;
+  color: #2f4054;
+  font-size: clamp(0.76rem, 3.8cqw, 0.9rem);
+  line-height: 1.55;
+}
+
+.phone-event header {
+  display: grid;
+  gap: 6px;
+  padding: 15px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #17324b 0%, #244f72 100%);
+  color: #f4f8fc;
+  box-shadow: 0 6px 16px rgba(20, 44, 68, 0.16);
+}
+
+.phone-event header p {
+  margin: 0;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #d6e9fb;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.phone-event header h2 {
+  margin: 0;
+  font-size: clamp(0.95rem, 4.9cqw, 1.18rem);
+  line-height: 1.28;
+  color: #fff;
+}
+
+.phone-event dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #edf3f9;
+}
+
+.phone-event dt {
+  font-size: 0.74em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b728a;
+}
+
+.phone-event dd {
+  margin: 0 0 4px;
+  color: #182738;
+  font-weight: 600;
+}
+
+.phone-event dd:last-child {
+  margin-bottom: 0;
+}
+
+.phone-event section {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2eaf3;
+}
+
+.phone-event section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.phone-event section h3 {
+  margin: 0;
+  font-size: 0.96em;
+  color: #182738;
+}
+
+.phone-event section p {
+  margin: 0;
+  color: #3a4d62;
+}
+
+.phone-browser__actions .morning-story-button {
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+
+@container (max-width: 230px) {
+  .phone-browser__page { padding: 4cqw; gap: 3cqw; }
+  .phone-browser__page:has(.morning-phone__keyboard) { padding-bottom: 0; }
+  .phone-browser .phone-browser__title { gap: 2cqw; padding-block: 0; }
+  .phone-browser .phone-browser__title strong,
+  .phone-browser .phone-browser__title span {
+    font-size: clamp(.625rem, 6cqw, .875rem);
+  }
+  .phone-browser[data-site='google.com'] .morning-phone__query {
+    padding: 3cqw 4cqw;
+  }
+  .phone-browser .phone-browser__result,
+  .phone-browser .phone-browser__callout,
+  .phone-browser .phone-event :is(header, dl) {
+    gap: 3cqw;
+    padding: 4cqw;
+    line-height: 1.35;
+  }
+  .phone-browser .phone-hh-input { box-sizing: border-box; padding: 4cqw; }
+  .phone-browser__actions { padding: 3cqw; }
+  .phone-browser__actions .morning-story-button {
+    inline-size: 100%;
+    padding-inline: 4cqw;
+    white-space: normal;
+  }
+}

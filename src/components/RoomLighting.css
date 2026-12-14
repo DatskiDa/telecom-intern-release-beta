@@ -1,0 +1,30 @@
+.room-lighting,
+.room-lighting__patch,
+.room-lighting__fixture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.room-lighting { z-index: 5; }
+.room-lighting__patch,
+.room-lighting__fixture { image-rendering: pixelated; }
+
+.room-lighting__fixture {
+  filter: brightness(.62);
+  transition: opacity 240ms ease-out;
+}
+
+.room-lighting__fixture[data-fixture='bedside'] {
+  /* Blend the highlight correction into the existing pixel-art shade. */
+  mask-image: radial-gradient(ellipse 14% 23% at 95% 44%,
+    #000 18%, rgb(0 0 0 / .72) 39%, rgb(0 0 0 / .25) 72%, transparent 100%);
+}
+
+.room-lighting__fixture[data-lit='true'] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .room-lighting__fixture { transition: none; }
+}

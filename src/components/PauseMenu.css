@@ -1,0 +1,226 @@
+.pause-menu__skip-case { display: none; }
+@media (pointer: coarse) {
+  .pause-menu .pause-menu__skip-case { display: block; }
+}
+
+.pause-menu {
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(15px, 3vw, 22px);
+  border: 2px solid #7a664f;
+  border-radius: 6px;
+  background: #161b25;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  color: #f6efe6;
+  font-family: system-ui, sans-serif;
+}
+
+.pause-menu::backdrop {
+  background: rgba(8, 11, 18, 0.74);
+}
+
+.pause-menu h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2e3748;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #fff6ea;
+}
+
+.pause-menu__stack,
+.pause-menu__slots {
+  display: grid;
+  gap: 8px;
+}
+
+.pause-menu__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pause-menu button {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 2px solid #485366;
+  border-radius: 4px;
+  background: #202838;
+  box-shadow: 0 2px 0 #0a0d14;
+  color: #f3ece2;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease, transform .08s ease;
+}
+
+.pause-menu button:hover:not(:disabled) {
+  background: #2b3549;
+  border-color: #8f7a5e;
+}
+
+.pause-menu button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0a0d14;
+}
+
+.pause-menu :is(button, input):focus-visible {
+  outline: 2px solid #f5dfb9;
+  outline-offset: 2px;
+}
+
+.pause-menu button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.pause-menu .pause-menu__primary {
+  border-color: #f5dfb9;
+  background: #e8c38c;
+  box-shadow: 0 2px 0 #5b4528;
+  color: #1c150e;
+  font-weight: 700;
+}
+
+.pause-menu .pause-menu__primary:hover:not(:disabled) {
+  background: #f2d2a0;
+  border-color: #fff0d4;
+}
+
+.pause-menu__audio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 7px 8px;
+  border: 1px solid #2e3748;
+  border-radius: 4px;
+  background: #111620;
+}
+
+.pause-menu__audio input {
+  width: 100%;
+  margin: 0;
+  accent-color: #e8c38c;
+  cursor: pointer;
+}
+
+.pause-menu__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 36px;
+  padding: 0;
+  line-height: 1;
+}
+
+.pause-menu__icon[aria-pressed='true'] {
+  border-color: #a85b5b;
+  background: #352026;
+  color: #ffdcd8;
+}
+
+.pause-menu .pause-menu__exit {
+  border-color: #6f5a4a;
+  background: #1b171b;
+  color: #ebd6ce;
+}
+
+.pause-menu .pause-menu__exit:hover:not(:disabled) {
+  border-color: #c9726b;
+  background: #4d2829;
+  color: #fff0ed;
+}
+
+.pause-menu__stack > .pause-menu__exit {
+  margin-top: 8px;
+}
+
+.pause-menu__slots {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pause-menu__slot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.pause-menu__slots button {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  text-align: left;
+}
+
+.pause-menu__slot-actions {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.pause-menu__slots .pause-menu__slot-confirm {
+  width: 40px;
+  padding: 0;
+  place-items: center;
+  text-align: center;
+  color: #9ff0b8;
+  border-color: #49b87099;
+  background: #163322e0;
+}
+
+.pause-menu__slots .pause-menu__slot-confirm:hover,
+.pause-menu__slots .pause-menu__slot-confirm:focus-visible {
+  color: #dfffe9;
+  border-color: #62d98b;
+  background: #1f4c31f0;
+}
+
+.pause-menu__slots .pause-menu__slot-delete {
+  width: 40px;
+  padding: 0;
+  place-items: center;
+  text-align: center;
+  color: #f4a4a4;
+  border-color: #c8646488;
+  background: #2b1820e0;
+}
+
+.pause-menu__slots .pause-menu__slot-delete:hover,
+.pause-menu__slots .pause-menu__slot-delete:focus-visible {
+  color: #ffe2e2;
+  border-color: #e07a7a;
+  background: #46212cf0;
+}
+
+.pause-menu__slots span,
+.pause-menu__slots time {
+  color: #c4cedb;
+  font-size: .84rem;
+  font-weight: 400;
+}
+
+.pause-menu__back {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.pause-menu__notice,
+.pause-menu__warning {
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+.pause-menu__notice { color: #9ff0b8; }
+.pause-menu__warning { margin-bottom: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pause-menu button { transition: none; }
+}

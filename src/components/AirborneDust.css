@@ -1,0 +1,19 @@
+.airborne-dust { position: absolute; inset: 0; pointer-events: none; }
+.airborne-dust i {
+  position: absolute;
+  width: var(--dust-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--dust-color, #fff0d6);
+  animation: dust-drift ease-in-out infinite;
+}
+@keyframes dust-drift {
+  0% { opacity: 0; translate: 0 1.3cqw; }
+  35% { opacity: var(--dust-opacity); }
+  65% { opacity: calc(var(--dust-opacity) * .55); }
+  100% { opacity: 0; translate: var(--dust-drift) -2.2cqw; }
+}
+.airborne-dust[data-paused='true'] i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .airborne-dust { display: none; }
+}

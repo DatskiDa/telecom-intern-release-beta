@@ -1,0 +1,86 @@
+.interactive-hotspot {
+  position: absolute;
+  z-index: 90;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.interactive-hotspot::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 148, 0.24) 0%, rgba(255, 212, 118, 0.08) 45%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: hotspot-glow 2.6s ease-in-out infinite;
+}
+
+.interactive-hotspot[data-active='true']::before {
+  background: radial-gradient(circle, rgba(255, 236, 174, 0.36) 0%, rgba(255, 216, 124, 0.14) 50%, transparent 76%);
+}
+
+.interactive-hotspot__marker {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  background: #fff1c2;
+  box-shadow:
+    0 0 0 1px rgba(42, 28, 14, 0.7),
+    0 0 8px rgba(255, 224, 132, 0.85),
+    0 0 16px rgba(255, 206, 98, 0.45);
+  transform: rotate(45deg);
+  image-rendering: pixelated;
+  animation: hotspot-bob 1.8s ease-in-out infinite;
+}
+
+.interactive-hotspot__marker::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(255, 232, 162, 0.65);
+  animation: hotspot-ripple 2.2s ease-out infinite;
+}
+
+.interactive-hotspot[data-active='true'] .interactive-hotspot__marker {
+  width: 7px;
+  height: 7px;
+  background: #fff9e0;
+  box-shadow:
+    0 0 0 1px rgba(42, 28, 14, 0.85),
+    0 0 10px rgba(255, 232, 148, 1),
+    0 0 20px rgba(255, 210, 102, 0.65);
+}
+
+.interactive-hotspot[data-paused='true']::before,
+.interactive-hotspot[data-paused='true'] .interactive-hotspot__marker,
+.interactive-hotspot[data-paused='true'] .interactive-hotspot__marker::after {
+  animation-play-state: paused;
+}
+
+@keyframes hotspot-glow {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes hotspot-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+@keyframes hotspot-ripple {
+  0% { opacity: 0.75; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-hotspot::before,
+  .interactive-hotspot__marker,
+  .interactive-hotspot__marker::after {
+    animation: none;
+  }
+  .interactive-hotspot__marker::after {
+    opacity: 0.35;
+  }
+}

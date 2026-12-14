@@ -1,0 +1,40 @@
+.morning-indoor-light,
+.morning-indoor-light__wash,
+.morning-indoor-light__shadows,
+.morning-indoor-light__air {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.morning-indoor-light { z-index: 5; }
+.morning-indoor-light__wash { background: var(--room-light); }
+.morning-indoor-light__shadows {
+  filter: blur(.52cqw);
+  background: var(--contact-shadows);
+}
+.morning-indoor-light[data-room='bathroom'] {
+  --room-light:
+    radial-gradient(ellipse 16% 10% at 50% 88%, #e7a36730, #c57a4020 47%, transparent 100%),
+    radial-gradient(ellipse 48% 81% at 50% 17%, #18182603 11%, #15162218 49%, #13142168 100%);
+  --contact-shadows: radial-gradient(ellipse 10% 4.2% at 50% 76%, #11152348, transparent 100%),
+    radial-gradient(ellipse 11% 6% at 51% 69%, #13172734, transparent 100%),
+    radial-gradient(ellipse 9% 5% at 86% 51%, #14172431, transparent 100%);
+}
+.morning-indoor-light[data-room='stairwell'] {
+  --room-light: radial-gradient(ellipse 53% 85% at 54% 20%, #24191a04 13%, #1d1b271f 54%, #16172478 100%);
+  --contact-shadows: radial-gradient(ellipse 17% 4.4% at 16% 80%, #10121f59, transparent 100%),
+    radial-gradient(ellipse 4% 7% at 26% 77%, #14121c52, transparent 100%),
+    radial-gradient(ellipse 13% 3.2% at 83% 79%, #14162145, transparent 100%);
+}
+.morning-indoor-light__air {
+  z-index: 5;
+  --dust-color: #ffe6c8;
+}
+.morning-indoor-light__air[data-room='bathroom'] {
+  mask-image: radial-gradient(ellipse 24% 43% at 50% 39%, #000 15%, transparent 97%),
+    radial-gradient(ellipse 14% 26% at 79% 41%, #0008, transparent 100%);
+}
+.morning-indoor-light__air[data-room='stairwell'] {
+  mask-image: radial-gradient(ellipse 27% 47% at 54% 43%, #000 12%, transparent 97%),
+    radial-gradient(ellipse 15% 20% at 25% 33%, #0007, transparent 100%);
+}

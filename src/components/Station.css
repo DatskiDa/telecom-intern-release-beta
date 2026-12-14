@@ -1,0 +1,316 @@
+/* The global entry curtain would restart whenever a journey fade ends. */
+.game-shell.station,
+.game-shell.station::after {
+  animation: none;
+}
+.game-shell.station::after {
+  content: none;
+}
+.station-content {
+  display: contents;
+}
+.station .office-arrival {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 200dvh);
+  height: min(100%, 50vw);
+  overflow: hidden;
+  container-type: size;
+}
+.station .ant-stage:has(.bs) {
+  touch-action: auto;
+}
+.station:has(.antenna-journey__fade--out)::after,
+.station:has(.antenna-journey__fade--reveal)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #06080d;
+  pointer-events: none;
+  animation: antenna-journey-reveal 0.55s both;
+  z-index: -1;
+}
+.station:has(.antenna-journey__fade--out)::after {
+  animation: antenna-journey-out 0.5s both;
+}
+.bs {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, #174d76, #08192e 90%);
+  color: #eaf8ff;
+  font: 500 clamp(13px, 1.44cqw, 26px)/1.28 system-ui;
+  --gap: 1cqw;
+  font-variant-numeric: tabular-nums;
+}
+.bs-app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 7cqw 5.5cqw 1fr 5.5cqw;
+  padding: 0 2cqw;
+  box-sizing: border-box;
+}
+.bs header,
+.bs nav,
+.bs-view section,
+.bs aside,
+.bs article {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+.bs header {
+  justify-content: space-between;
+  padding-right: 7cqw;
+}
+.bs b,
+.bs header span {
+  color: #93e5ff;
+  font-size: 1.13em;
+}
+.bs :where(.bs-app, article) button,
+.bs select {
+  background: #1b496f;
+  border: 1px solid #397297;
+  border-radius: 0.5em;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.48em 0.76em;
+  min-height: 32px;
+}
+.bs :where(.bs-app, article) button:enabled:hover,
+.bs :where(.bs-app, article) button:focus-visible {
+  border-color: white;
+  background: #23658d;
+}
+.bs :where(.bs-app, article) button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.bs :where(.bs-app, article) button:is(.primary, [aria-pressed='true']) {
+  background: #72e0ff;
+  color: #092341;
+}
+.bs :where(.bs-app, article) button.primary:hover,
+.bs :where(.bs-app, article) button[aria-pressed='true']:hover {
+  background: #aeedff;
+}
+.bs-work {
+  display: grid;
+  grid-template-columns: 1fr 23%;
+  gap: var(--gap);
+  min-height: 0;
+  padding-block: 0.6cqw;
+}
+.bs-view,
+.bs aside {
+  background: #071d33ab;
+  border-radius: 1cqw;
+  min-height: 0;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.bs aside,
+.bs-view section,
+.bs article {
+  flex-direction: column;
+  justify-content: center;
+}
+.bs aside {
+  align-items: flex-start;
+  padding: 1cqw 2cqw;
+  gap: 0.45cqw;
+}
+.bs-view section {
+  height: 100%;
+  gap: 0.72cqw;
+}
+.bs [data-state] {
+  font-size: 0.9em;
+  color: #ffda8b;
+}
+.bs [data-state='preview'] {
+  color: #93e5ff;
+}
+.bs [data-state='1'] {
+  color: #7ff2c0;
+}
+.bs [data-state='-1'],
+.bs-map strong,
+.bs footer strong {
+  color: #ff998b;
+}
+.bs footer {
+  align-self: center;
+}
+.bs-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 31%);
+  grid-template-rows: repeat(3, 28%);
+  height: 100%;
+  place-content: space-evenly;
+  text-align: center;
+  align-items: stretch;
+}
+.bs-grid:before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  background:
+    linear-gradient(#67afd5, #67afd5) center/100% 3px no-repeat,
+    linear-gradient(#67afd5, #67afd5) center/3px 100% no-repeat;
+}
+.bs-grid > * {
+  position: relative;
+}
+.bs-grid b {
+  grid-area: 2/2;
+  place-self: center;
+  padding: 0.5em 1em;
+  background: #113454;
+  border-radius: 1em;
+}
+.bs-grid button:nth-child(2) {
+  grid-area: 1/2;
+}
+.bs-grid button:nth-child(3) {
+  grid-area: 2/1;
+}
+.bs-grid button:nth-child(4) {
+  grid-area: 2/3;
+}
+.bs-grid button:nth-child(5) {
+  grid-area: 3/2;
+}
+.bs-grid button:last-child {
+  grid-area: 3/1;
+  align-self: center;
+  background: transparent;
+}
+.bs-map {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 65% 35%;
+  text-align: center;
+}
+.bs-map section {
+  gap: 0.44cqw;
+}
+.bs-map input,
+.bs-map progress {
+  width: 90%;
+  accent-color: #5bd8ff;
+  touch-action: none;
+}
+.bs-map input {
+  height: 32px;
+}
+.bs-log {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  padding: 1em;
+  touch-action: pan-y;
+}
+.bs-log p {
+  border-bottom: 1px solid #295272;
+  padding-bottom: 0.5em;
+}
+.bs article {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68%;
+  height: fit-content;
+  max-height: 85%;
+  overflow: auto;
+  background: #102e4c;
+  box-shadow: 0 0 0 100vmax #031325d9;
+  border-radius: 1em;
+  padding: 2cqw;
+  text-align: center;
+  touch-action: pan-y;
+}
+.bs article p,
+.bs h2 {
+  margin: 0.25em;
+}
+.bs-app > article {
+  top: 6cqw;
+  box-shadow: none;
+  padding: 1cqw;
+}
+.bs .compact {
+  display: none;
+}
+@container (max-width:980px) {
+  .bs .compact {
+    display: block;
+  }
+  .bs-work {
+    grid-template-columns: 100%;
+  }
+  .bs aside {
+    display: none;
+  }
+  .bs article {
+    width: 83%;
+    gap: 0.6cqw;
+  }
+  .bs article:has([data-state]) div {
+    display: flex;
+    gap: 1em;
+  }
+  .bs :where(.bs-app, article) button {
+    padding: 0.32em 0.6em;
+  }
+  .bs nav {
+    justify-content: space-between;
+  }
+  .bs footer {
+    font-size: 12px;
+  }
+  .bs-map section {
+    font-size: 12px;
+  }
+}
+
+.station:has(.antenna-journey__drive-timing)::after {
+  animation: antenna-journey-out 450ms ease-in-out 3350ms both;
+}
+.station:has(.is-mast .antenna-journey__fade--out)::after {
+  animation-duration: 900ms;
+}
+.station[data-paused='true']::after {
+  animation-play-state: paused !important;
+}
+.station .bs :where(.bs-app, article) button.primary:focus-visible,
+.station .bs :where(.bs-app, article) button[aria-pressed='true']:focus-visible {
+  color: white;
+  background: #23658d;
+  outline: 2px solid white;
+}
+@container (max-width:720px) {
+  .bs-map section {
+    gap: 2px;
+  }
+  .bs-map input {
+    height: 25px;
+    margin: 0;
+  }
+  .bs-map button {
+    min-height: 30px;
+  }
+}
+.bs-coverage {
+  max-width: 88%;
+  text-align: center;
+  text-wrap: balance;
+}
+.bs-coverage b {
+  display: block;
+  margin-bottom: .35em;
+}

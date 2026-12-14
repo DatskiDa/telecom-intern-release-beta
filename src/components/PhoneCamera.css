@@ -1,0 +1,83 @@
+.phone-camera {
+  display: grid;
+  justify-items: center;
+  gap: clamp(6px, 3cqw, 12px);
+  text-align: center;
+}
+
+.phone-camera .morning-phone__hint {
+  align-content: center;
+  min-block-size: 2lh;
+}
+
+.phone-camera__image {
+  width: 100%;
+  aspect-ratio: 1.25;
+  background-image: url('../assets/prologue-morning.webp');
+  background-repeat: no-repeat;
+  background-color: #111824;
+  border-radius: 7px;
+  image-rendering: pixelated;
+}
+
+.phone-camera__viewfinder {
+  position: relative;
+  border: 1px solid #49545d;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.phone-camera__viewfinder:active { cursor: grabbing; }
+
+.phone-camera__reticle {
+  position: absolute;
+  inset: 12% 27%;
+  --reticle-color: #fff9;
+  --reticle-corner: 11px;
+  background:
+    linear-gradient(var(--reticle-color) 2px, transparent 0) top left,
+    linear-gradient(90deg, var(--reticle-color) 2px, transparent 0) top left,
+    linear-gradient(var(--reticle-color) 2px, transparent 0) top right,
+    linear-gradient(-90deg, var(--reticle-color) 2px, transparent 0) top right,
+    linear-gradient(0deg, var(--reticle-color) 2px, transparent 0) bottom left,
+    linear-gradient(90deg, var(--reticle-color) 2px, transparent 0) bottom left,
+    linear-gradient(0deg, var(--reticle-color) 2px, transparent 0) bottom right,
+    linear-gradient(-90deg, var(--reticle-color) 2px, transparent 0) bottom right;
+  background-repeat: no-repeat;
+  background-size: var(--reticle-corner) var(--reticle-corner);
+  pointer-events: none;
+}
+
+.phone-camera__viewfinder[data-aligned='true'] .phone-camera__reticle {
+  --reticle-color: var(--phone-accent);
+}
+
+.phone-camera__status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--phone-muted);
+  background: #ffffff0d;
+}
+
+.phone-camera__viewfinder[data-aligned='true'] ~ .phone-camera__status {
+  color: var(--phone-accent);
+  background: #a4dfcd18;
+}
+
+.phone-camera__shutter {
+  width: clamp(42px, 21cqw, 60px);
+  aspect-ratio: 1;
+  border: 3px solid #f3f6fb;
+  border-radius: 50%;
+  background: #f3f6fb;
+  box-shadow: inset 0 0 0 3px #152338;
+  cursor: pointer;
+}
+
+.phone-camera__shutter:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.phone-camera :focus-visible { outline: 2px solid #e7c198; outline-offset: 3px; }

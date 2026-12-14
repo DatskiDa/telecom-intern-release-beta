@@ -1,0 +1,104 @@
+html {
+  color-scheme: dark;
+  background: #111824;
+}
+
+body {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto;
+  background: #111824;
+}
+
+.game-shell > .dinner-scene {
+  flex: 1;
+}
+
+.game-shell {
+  position: relative;
+  animation: game-entry 750ms ease-out both;
+}
+
+.game-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #080c14;
+  pointer-events: none;
+  animation: game-curtain-fade 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes game-entry {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes game-curtain-fade {
+  0% { opacity: 1; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-shell,
+  .game-shell::after { animation: none; }
+  .game-shell::after { opacity: 0; }
+}
+
+/* 2K / QHD (2560x1440+) monitor adaptation */
+@media (min-width: 2048px) and (min-height: 1150px) {
+  html {
+    font-size: 19px;
+  }
+
+  .morning-phone-shot,
+  .internship-phone .morning-phone-shot {
+    width: min(79vw, 42dvh, 520px);
+  }
+
+  .vn-dialog-box {
+    padding: 1.15rem 1.8rem;
+    font-size: 1.18rem;
+  }
+
+  .restoration-case {
+    font-size: clamp(18px, 1.15vw, 24px);
+  }
+
+  .restoration-terminal {
+    width: min(100%, 1040px);
+  }
+
+  .restoration-modal {
+    width: min(100%, 880px);
+  }
+
+  .overload-case {
+    font-size: clamp(18px, 1.1vw, 22px);
+  }
+
+  .overload-console {
+    width: min(92vw, 88rem);
+    height: min(90dvh, 58rem);
+  }
+
+  .fiber-case {
+    font-size: clamp(18px, 1.1vw, 22px);
+  }
+
+  .fiber-console {
+    width: min(90vw, 1080px);
+  }
+
+  .center-meeting__form {
+    width: min(100%, 720px);
+  }
+}

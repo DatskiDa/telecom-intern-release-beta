@@ -1,0 +1,217 @@
+.dhcp-case {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #080e16;
+  color: #e7eef5;
+}
+
+.dhcp-case__frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.dhcp-console {
+  position: relative;
+  box-sizing: border-box;
+  width: min(94%, 52rem);
+  max-height: 84%;
+  overflow: auto;
+  border: 2px solid #637990;
+  border-radius: .55rem;
+  background: #101923;
+  box-shadow: 0 0 0 100vmax #03070bb3, 0 1rem 2rem #0008;
+  font: clamp(.85rem, 2.8vmin, 1.15rem)/1.4 ui-monospace, monospace;
+}
+
+.dhcp-console > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .5em 1em;
+  background: #243648;
+  color: #b8d5f3;
+}
+
+.dhcp-console__question { padding: .65em 1em 1em; }
+.dhcp-console__count { margin: 0; color: #aac5df; }
+.dhcp-console h1 { margin: .35em 0 .65em; font-size: 1.1em; }
+.dhcp-console__answers { display: grid; gap: .45em; }
+
+.dhcp-console__answers button {
+  min-height: 44px;
+  padding: .45em .7em;
+  border: 1px solid #637990;
+  border-radius: .3rem;
+  background: #1c2b3b;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dhcp-console__answers button:is(:hover, :focus-visible) { background: #314a61; }
+.dhcp-console__answers span { color: #a7cdf5; }
+.dhcp-console__answers button[data-wrong='true'] {
+  border-color: #ef8581;
+  background: #482229;
+}
+
+.dhcp-console__answers button[data-wrong='true'] span { color: #ffada8; }
+
+.dhcp-console__error {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 100%;
+  inset-inline-start: 1em;
+  margin: 0;
+  color: #ff9a94;
+}
+
+.dhcp-case__dialog[data-instruction='true'] .morning-scene__thought {
+  inset: 50% auto auto 50%;
+  width: min(85%, 40rem);
+  translate: -50% -50%;
+}
+
+.dhcp-console > header .scene-objective { position: static; }
+
+.dhcp-console {
+  position: absolute;
+  inset-block: 3dvh 8dvh;
+  inset-inline: 0;
+  margin-inline: auto;
+  max-height: none;
+}
+
+.dhcp-console__line,
+.dhcp-console__session { margin: .65em 1em; }
+
+.dhcp-console__session p { margin: 0 0 .45em; }
+
+.dhcp-console__prompt,
+.dhcp-console__journal { color: #a7cdf5; }
+
+.dhcp-console__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: .4em;
+  background: #b7daf7;
+  vertical-align: -.13em;
+  animation: dhcp-cursor 1s step-end infinite;
+}
+
+.dhcp-console__typing { white-space: pre-wrap; }
+
+.dhcp-console__typing > span,
+.dhcp-console__event {
+  opacity: 0;
+  animation: dhcp-print 1ms step-end both;
+}
+
+.dhcp-console__event { animation-delay: var(--appear-after); }
+
+.dhcp-console[data-quiz='true'] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dhcp-console__quiz {
+  position: relative;
+  display: grid;
+  align-items: start;
+  flex: 1 0 auto;
+}
+
+.dhcp-console__quiz .dhcp-console__question {
+  position: relative;
+  padding-block-end: 0;
+  background: #101923;
+}
+
+.dhcp-console__footer {
+  position: relative;
+  margin-block-start: auto;
+  padding: .3em 1em;
+  background: #101923;
+}
+
+.dhcp-console__bottom-prompt {
+  position: relative;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dhcp-console__journal {
+  position: absolute;
+  inset-inline: 1em;
+  inset-block: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dhcp-console__journal-tape {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  white-space: nowrap;
+  animation: dhcp-journal-rise 320ms ease-out both;
+}
+
+@keyframes dhcp-journal-rise { from { translate: 0 2lh; } }
+
+@keyframes dhcp-cursor { 50% { opacity: 0; } }
+@keyframes dhcp-print { to { opacity: 1; } }
+
+.dhcp-case[data-paused='true'] :is(.dhcp-console__cursor, .dhcp-console__typing > span, .dhcp-console__event,
+  .dhcp-console__journal-tape) {
+  animation-play-state: paused;
+}
+
+@media (max-height: 480px) {
+  .dhcp-console[data-quiz='true'] > header .scene-objective {
+    max-inline-size: none;
+    padding: .25rem .55rem;
+  }
+
+  .dhcp-console[data-quiz='true'] .dhcp-console__question { padding-block-start: .4em; }
+  .dhcp-console[data-quiz='true'] h1 { margin-block: .25em .4em; }
+
+  .dhcp-case__dialog[data-instruction='true'] .morning-scene__thought {
+    inset-block: auto 10dvh;
+    translate: -50% 0;
+  }
+}
+
+.dhcp-case__fade {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  background: #000;
+  animation: dhcp-fade 350ms ease both;
+}
+
+.dhcp-case[data-phase='workplace-reveal'] .dhcp-case__fade {
+  animation-duration: 500ms;
+  animation-direction: reverse;
+}
+
+.dhcp-case[data-paused='true'] .dhcp-case__fade { animation-play-state: paused; }
+
+@keyframes dhcp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dhcp-case[data-phase] .dhcp-case__fade { animation-duration: 1ms; }
+  .dhcp-console__cursor, .dhcp-console__journal-tape { animation: none; }
+  .dhcp-console__typing > span { animation: none; opacity: 1; }
+}

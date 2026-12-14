@@ -1,0 +1,61 @@
+.office-arrival .dinner-scene__background {
+  /* Keep the entrance and its threshold aligned with the walk route. */
+  transform-origin: 77.3% 84%;
+  transform: scale(1.7);
+}
+
+.office-arrival .center-visit__hero {
+  bottom: 11.5%;
+  width: calc(var(--standing-hero-width) * .56);
+}
+
+.office-arrival .center-visit__parked-car {
+  left: 1%;
+  width: 32%;
+  bottom: 1.15%;
+}
+
+.office-arrival__fade {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+  background: #07090d;
+  animation: center-parking-reveal 500ms ease-out both;
+}
+
+.office-arrival[data-entering='true'] .office-arrival__fade {
+  animation: office-door-fade var(--office-fade-duration, 450ms) ease-in-out both;
+}
+
+.office-arrival[data-appearing='true'] .office-arrival__fade {
+  animation: office-door-fade 650ms ease-out reverse both;
+}
+
+.office-arrival[data-paused='true'] .office-arrival__fade {
+  animation-play-state: paused;
+}
+
+@keyframes office-door-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-arrival__fade { display: none; }
+}
+
+.office-arrival__dad {
+  position: absolute;
+  z-index: 4;
+  left: 33.5%;
+  bottom: 10.1%;
+  height: 29%;
+  width: auto;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+}
+
+.office-arrival[data-evening='true'] :is(.center-visit__hero, .office-arrival__dad, .center-visit__parked-car) {
+  filter: brightness(.55) saturate(.88);
+}
