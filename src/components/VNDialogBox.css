@@ -1,0 +1,191 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('../assets/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+.vn-dialog {
+  box-sizing: border-box;
+  width: 100%;
+  color: #fffaf0;
+  background: #1b1716f5;
+  border: 1px solid #826349;
+  border-radius: 8px;
+  font-family: 'Press Start 2P', system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+.dinner-scene > :is(.vn-dialog, .vn-dialog-overlay) {
+  position: absolute;
+  width: min(calc(100% - 2rem), 1100px);
+  inset-inline: 0;
+  margin-inline: auto;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  z-index: 7;
+}
+
+.dinner-scene > .vn-dialog,
+.vn-dialog-overlay > .vn-dialog {
+  box-shadow: 0 4px 18px #0006;
+}
+
+.vn-dialog-overlay {
+  display: grid;
+  gap: .5rem;
+  pointer-events: none;
+}
+
+.vn-dialog-overlay > .vn-dialog { pointer-events: auto; }
+
+.vn-dialog__layout {
+  display: grid;
+  box-sizing: border-box;
+  gap: clamp(8px, 1.4vw, 24px);
+  max-width: 1300px;
+  margin-inline: auto;
+  padding: clamp(7px, 1dvh, 12px) clamp(12px, 2.6vw, 34px);
+}
+
+.vn-dialog__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  gap: clamp(4px, .75dvh, 8px);
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.vn-dialog__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vn-dialog__speaker,
+.vn-dialog__text {
+  margin: 0;
+}
+
+.vn-dialog__speaker {
+  color: #ffce93;
+  font-size: clamp(.75rem, calc(.62rem + .38vw), 1rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.vn-dialog__text {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 3lh;
+  font-size: clamp(.875rem, calc(.73rem + .38vw), 1.125rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:is(.vn-dialog button, .vn-dialog__choice) {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #806248;
+  border-radius: 4px;
+  color: inherit;
+  background: #30271f;
+  font: inherit;
+  cursor: pointer;
+}
+
+:is(.vn-dialog button, .vn-dialog__choice):disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+:is(.vn-dialog button, .vn-dialog__choice):focus-visible {
+  outline: 2px solid #ffce8f;
+  outline-offset: 3px;
+}
+
+:is(.vn-dialog button, .vn-dialog__choice):not(:disabled):hover {
+  background: #4a3529;
+}
+
+.vn-dialog__next {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  max-inline-size: 100%;
+  font-size: clamp(.75rem, calc(.66rem + .35vw), 1rem);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.vn-dialog__next span {
+  color: #ffce93;
+}
+
+.vn-dialog__choices {
+  display: grid;
+  grid-row: 1;
+  justify-self: end;
+  width: min(100%, 26rem);
+  gap: .4rem;
+  pointer-events: auto;
+}
+
+.vn-dialog__choice {
+  text-align: left;
+  border-inline-start: 3px solid #db9f5d;
+  background: #1f1a19f5;
+  color: #fff1df;
+  font: 600 clamp(.875rem, 2vw, 1rem)/1.35 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .dinner-scene > :is(.vn-dialog, .vn-dialog-overlay) {
+    width: calc(100% - 1rem);
+    bottom: max(.4rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 470px) {
+  .vn-dialog__layout {
+    padding-block: 7px;
+  }
+
+  .vn-dialog__text {
+    min-block-size: 2lh;
+  }
+}
+
+.vn-dialog__accessible-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vn-dialog__letter {
+  animation: vn-dialog-reveal 160ms ease-out both;
+}
+
+.vn-dialog__reveal[data-paused='true'] .vn-dialog__letter {
+  animation-play-state: paused;
+}
+
+@keyframes vn-dialog-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-dialog__letter {
+    animation: none;
+  }
+}
+
+.vn-dialog__letter[data-highlight='true'] { color: #6eaaff; }

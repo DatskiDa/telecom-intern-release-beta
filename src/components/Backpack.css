@@ -1,0 +1,61 @@
+.hero-backpack {
+  display: block;
+  position: relative;
+  width: 24px;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.hero-backpack__body {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.hero-backpack[data-placement='ground'][data-facing='left'] .hero-backpack__body {
+  transform: scaleX(-1);
+}
+
+/* Worn parts share the actor's stacking context, so straps and bag can overlap it separately. */
+.hero-backpack[data-placement='worn'] {
+  display: contents;
+}
+
+.hero-backpack[data-placement='worn'] .hero-backpack__body {
+  position: absolute;
+  z-index: 0;
+  left: 34%;
+  top: 24%;
+  width: 36%;
+}
+
+.hero-backpack[data-placement='worn']:is([data-facing='left'], [data-facing='right']) .hero-backpack__body {
+  left: 20%;
+}
+
+.hero-backpack[data-placement='worn'][data-facing='up'] .hero-backpack__body {
+  z-index: 3;
+}
+
+.hero-backpack__straps {
+  position: absolute;
+  z-index: 3;
+  left: 37%;
+  top: 33%;
+  width: 26%;
+  height: 25%;
+}
+
+.hero-backpack__straps::before,
+.hero-backpack__straps::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 10%;
+  height: 100%;
+  background: linear-gradient(90deg, #3e3029 0 25%, #715345 25% 80%, #49382f 80%);
+}
+
+.hero-backpack__straps::before { left: 10%; }
+.hero-backpack__straps::after { right: 10%; }
+

@@ -1,0 +1,52 @@
+.hallway-world {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 150%;
+  isolation: isolate;
+  transform: translateX(clamp(-33.333%, calc(33.333% - var(--hallway-player-x)), 0%));
+  transition: transform 110ms ease-out;
+}
+
+.hallway-world__coat {
+  position: absolute;
+  z-index: 1;
+  top: 33%;
+  left: var(--coat-hook);
+  width: 3.6%;
+  height: 25%;
+  translate: -50% 0;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px #291812);
+  object-fit: contain;
+  object-position: top center;
+  image-rendering: pixelated;
+}
+
+.hallway-world__coat--olive {
+  --coat-hook: 47.6%;
+}
+
+.hallway-world__coat--rust {
+  --coat-hook: 50.3%;
+  height: 21%;
+}
+
+.hallway-world__coat--hero {
+  --coat-hook: 53.1%;
+  width: 4.5%;
+  height: 22%;
+}
+
+.dinner-scene .hallway-world > .morning-scene__hero,
+.dinner-scene .hallway-world > .dinner-scene__guest[data-walking='true'] {
+  filter: brightness(var(--hallway-hero-brightness)) saturate(.9);
+  transition: filter 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hallway-world,
+  .dinner-scene .hallway-world > .morning-scene__hero,
+  .dinner-scene .hallway-world > .dinner-scene__guest[data-walking='true'] {
+    transition: none;
+  }
+}

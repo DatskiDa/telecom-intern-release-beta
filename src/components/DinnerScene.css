@@ -1,0 +1,405 @@
+.dinner-scene {
+  box-sizing: border-box;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-rows: minmax(min(150px, 42vw), 1fr) auto;
+  padding: 0;
+  background: #111824;
+  color: #f8fafc;
+  font-family: system-ui, sans-serif;
+}
+
+.dinner-scene::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -18px;
+  pointer-events: none;
+  background: linear-gradient(#11182471, #111824cc), url('../assets/dining-room-bare-window.webp') center / cover;
+  filter: blur(14px);
+}
+
+.dinner-scene__stage {
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+.dinner-scene__room {
+  --standing-hero-width: min(23cqw, 46cqh);
+  box-sizing: border-box;
+  width: 100%;
+  width: min(100cqw, 200cqh);
+  border: 3px solid #0d1218;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #372316;
+}
+
+.dinner-scene__background,
+.dinner-scene__table,
+.dinner-scene__table-leg,
+.dinner-scene__chair,
+.dinner-scene__rear-chair {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.dinner-scene__table {
+  z-index: 2;
+  clip-path: polygon(42.6% 38.3%, 57.1% 38.3%, 61.6% 79.5%, 60.8% 80.4%, 38.3% 80.4%, 38% 78.9%);
+}
+
+.dinner-scene__table-leg { z-index: 2; }
+
+.dinner-scene__table-leg--left {
+  clip-path: inset(80% 58.125% 6.875% 39.375%);
+}
+
+.dinner-scene__table-leg--right {
+  clip-path: inset(80% 39.6875% 6.875% 57.8125%);
+}
+
+.dinner-scene__chair {
+  z-index: 4;
+  clip-path: polygon(44.5% 74.4%, 46.7% 73%, 53.1% 73%, 55.2% 74.4%, 55.2% 100%, 44.5% 100%);
+  /* Backrest openings, then the spaces above and below the lower crossbar. */
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+    linear-gradient(transparent 0 91.875%, #000 91.875% 95%, transparent 95% 96.25%, #000 96.25%);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%, 1.25% 10.5%, 1.25% 10.5%, 1.25% 10.5%, 6.875% 100%;
+  mask-position: 0 0, 47.47% 88%, 50% 88%, 52.53% 88%, 50% 0;
+  mask-composite: subtract, add, add, add;
+}
+
+.dinner-scene__rear-chair { z-index: 22; }
+
+.dinner-scene__rear-chair--left {
+  clip-path: polygon(32.4% 39%, 33.2% 36.3%, 34.1% 34.9%, 35% 35.8%, 35.8% 40%, 35.8% 49.8%, 34.2% 49.8%, 32.7% 45.7%);
+}
+
+.dinner-scene__rear-chair--right {
+  clip-path: polygon(63.6% 40%, 64.3% 36.2%, 65.5% 35.8%, 67% 39%, 66.7% 44.6%, 65.7% 49.8%, 63.6% 49.8%);
+}
+
+.dinner-scene__guest {
+  position: absolute;
+  width: 7.5%;
+  z-index: 1;
+  height: auto;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  filter: brightness(.86) saturate(.83);
+}
+
+.dinner-scene__guest[data-facing='left'] {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.dinner-scene__guest[data-front-seat='true'] {
+  z-index: 3;
+}
+
+.dinner-scene__seated-hero {
+  aspect-ratio: 1;
+}
+
+.dinner-scene__seated-part {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dinner-scene__seated-part img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+/* Preserve the head. Extend the sweatshirt down to the seat and place the shins below it.
+   Normalized source rows 0–26, 26–43, 43–58.5 map to pose rows 0–26, 26–50, 50–63. */
+.dinner-scene__seated-part--head {
+  top: 0;
+  height: calc(100% * 26 / 64);
+}
+
+.dinner-scene__seated-part--head img {
+  top: 0;
+  height: calc(100% * 64 / 26);
+}
+
+.dinner-scene__seated-part--torso {
+  top: calc(100% * 26 / 64);
+  height: calc(100% * 24 / 64);
+}
+
+.dinner-scene__seated-part--torso img {
+  top: calc(-100% * 26 / 17);
+  height: calc(100% * 64 / 17);
+}
+
+.dinner-scene__seated-part--legs {
+  top: calc(100% * 50 / 64);
+  height: calc(100% * 13 / 64);
+}
+
+.dinner-scene__seated-part--legs img {
+  top: calc(-100% * 43 / 15.5);
+  height: calc(100% * 64 / 15.5);
+}
+
+.dinner-scene__guest[data-walking='true'] {
+  width: var(--standing-hero-width);
+  z-index: 5;
+}
+
+/* The floor determines sprite order. The tabletop and prompts sit above it. */
+.dinner-scene[data-exploring='true'] :is(.dinner-scene__table, .dinner-scene__food) {
+  z-index: 60;
+}
+
+/* Front legs touch the floor at 6.875%; characters closer to the camera pass in front. */
+.dinner-scene[data-exploring='true'] .dinner-scene__table-leg {
+  z-index: 63;
+}
+
+.dinner-scene[data-exploring='true'] .prologue-room__trigger {
+  z-index: 71;
+}
+
+.dinner-scene__guest[data-speaking='true'] {
+  filter: drop-shadow(0 0 4px #f4c778) saturate(1.05);
+}
+
+.dinner-scene[data-dialog='true']:not([data-exploring]) .dinner-scene__stage {
+  place-items: end center;
+}
+
+:is(.dinner-scene__guest, .morning-bathroom__reflection img)[data-breathing] {
+  transform-origin: center bottom;
+  animation: character-breath 3.6s ease-in-out infinite;
+}
+
+.dinner-scene__seat:nth-of-type(3n) .dinner-scene__guest[data-breathing='npc'] {
+  animation-duration: 4.1s;
+  animation-delay: -1.6s;
+}
+
+.dinner-scene__seat:nth-of-type(3n + 1) .dinner-scene__guest[data-breathing='npc'] {
+  animation-duration: 3.8s;
+  animation-delay: -.8s;
+}
+
+.dinner-scene__seat:nth-of-type(even) .dinner-scene__guest[data-breathing='npc'] {
+  animation-delay: -2.35s;
+}
+
+.dinner-scene[data-breathing-paused='true'] :is(.dinner-scene__guest, .morning-bathroom__reflection img)[data-breathing] {
+  animation-play-state: paused;
+}
+
+@keyframes character-breath {
+  0%, 100% { scale: 1; }
+  46% { scale: 1.025 1.035; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.dinner-scene__guest, .morning-bathroom__reflection img)[data-breathing] { animation: none; }
+}
+
+.dinner-scene__food {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dinner-scene__plate {
+  --food-edge: #7d4329;
+  --food-top: #ba783c;
+  position: absolute;
+  aspect-ratio: 2.8;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(0 30%, 12% 30%, 12% 12%, 25% 12%, 25% 0, 75% 0, 75% 12%, 88% 12%, 88% 30%, 100% 30%, 100% 72%, 88% 72%, 88% 88%, 75% 88%, 75% 100%, 25% 100%, 25% 88%, 12% 88%, 12% 72%, 0 72%);
+  background: linear-gradient(#e9cfa0 70%, #a37758 70% 88%, #583527 88%);
+}
+
+.dinner-scene__plate::after {
+  content: '';
+  position: absolute;
+  inset: 13% 17% 23%;
+  clip-path: polygon(0 30%, 14% 30%, 14% 0, 84% 0, 84% 24%, 100% 24%, 100% 72%, 85% 72%, 85% 100%, 15% 100%, 15% 74%, 0 74%);
+  background:
+    linear-gradient(#71904f 0 0) 84% 26% / 25% 26% no-repeat,
+    linear-gradient(#dd9b52 0 0) 29% 24% / 26% 25% no-repeat,
+    linear-gradient(var(--food-top) 66%, var(--food-edge) 66%);
+}
+
+.dinner-scene__plate[data-dish='salad']::after {
+  background:
+    linear-gradient(#80934c 0 0) 22% 26% / 15% 24% no-repeat,
+    linear-gradient(#74833e 0 0) 67% 71% / 16% 26% no-repeat,
+    linear-gradient(#dc893d 0 0) 79% 24% / 13% 22% no-repeat,
+    linear-gradient(#e9d8a6 70%, #b8a47a 70%);
+}
+
+.dinner-scene__plate[data-dish='sandwiches']::after {
+  clip-path: none;
+  background:
+    linear-gradient(#e8833a 0 0) left top / 43% 42% no-repeat,
+    linear-gradient(#e8833a 0 0) right bottom / 43% 42% no-repeat,
+    linear-gradient(#e0b782 0 0) left top / 48% 58% no-repeat,
+    linear-gradient(#e0b782 0 0) right bottom / 48% 58% no-repeat;
+}
+
+.dinner-scene__plate[data-dish='mandarins'] {
+  aspect-ratio: 1.95;
+}
+
+.dinner-scene__plate[data-dish='mandarins']::after {
+  clip-path: none;
+  background:
+    radial-gradient(closest-side, #ffc26a 45%, #e68524 49% 80%, transparent 85%) 50% 3% / 52% 72% no-repeat,
+    radial-gradient(closest-side, #f8ad49 47%, #c56520 52% 82%, transparent 85%) 0 100% / 52% 72% no-repeat,
+    radial-gradient(closest-side, #ffae46 47%, #d17425 52% 82%, transparent 85%) 100% 100% / 52% 72% no-repeat;
+}
+
+.dinner-scene__plate[data-dish='pie'] {
+  --food-edge: #8d4a27;
+  --food-top: #d78c43;
+  aspect-ratio: 2.15;
+}
+
+.dinner-scene__plate[data-dish='pie']::after {
+  inset: 3% 12% 18%;
+  background: repeating-linear-gradient(90deg, transparent 0 17%, #efac60 17% 23%, transparent 23% 34%),
+    linear-gradient(var(--food-top) 60%, var(--food-edge) 60%);
+}
+
+.dinner-ambience {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dinner-ambience__steam {
+  position: absolute;
+  left: 8.05%;
+  bottom: 62.2%;
+  width: 1.35%;
+  height: 3.8%;
+  opacity: 0;
+  background: #f1d0a6;
+  clip-path: polygon(42% 100%, 42% 75%, 18% 75%, 18% 42%, 32% 42%, 32% 18%, 72% 18%, 72% 0, 90% 0, 90% 44%, 62% 44%, 62% 76%, 80% 76%, 80% 100%);
+  animation: dinner-steam 2.45s ease-out infinite;
+}
+
+.dinner-ambience[data-paused='true'] span {
+  animation-play-state: paused;
+}
+
+@keyframes dinner-steam {
+  14% { opacity: .31; }
+  to { opacity: 0; transform: translate(-45%, -225%) scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinner-ambience__steam { display: none; }
+}
+
+.dinner-scene__tea {
+  position: absolute;
+  z-index: 3;
+  left: 44%;
+  top: 45.5%;
+  width: 1.65%;
+  height: 2.45%;
+  background: #d3a771;
+  border-bottom: 2px solid #774f35;
+  border-left: 2px solid #f4d8a0;
+  animation: dinner-tea-sip 1.35s ease-in-out both;
+}
+
+.dinner-scene__tea::after {
+  content: '';
+  position: absolute;
+  right: -49%;
+  top: 11%;
+  width: 38%;
+  height: 42%;
+  border: 1px solid #d3a771;
+}
+
+.dinner-scene[data-breathing-paused='true'] .dinner-scene__tea {
+  animation-play-state: paused;
+}
+
+@keyframes dinner-tea-sip {
+  0%, 100% { translate: 0 0; }
+  45%, 70% { translate: -270% -635%; rotate: -9deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinner-scene__tea { animation-duration: 1ms; }
+}
+
+
+.dinner-scene__curtains {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --curtain-duration: 480ms;
+}
+
+.dinner-scene__curtain-fabric,
+.dinner-scene__curtain-chandelier {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/dining-room.webp') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.dinner-scene__curtain-fabric {
+  transition: transform var(--curtain-duration) ease-in-out;
+}
+
+.dinner-scene__curtain-fabric--left {
+  transform-origin: 39.0625% 0;
+  clip-path: polygon(29.375% 0, 39.0625% 0, 39.0625% 34.375%, 30.15% 34.375%, 29.375% 32.5%);
+}
+
+.dinner-scene__curtain-fabric--right {
+  transform-origin: 62.5% 0;
+  clip-path: polygon(62.5% 0, 71.5625% 0, 71.5625% 32.5%, 71% 34.375%, 62.5% 34.375%);
+}
+
+.dinner-scene__curtains[data-closed='true'] .dinner-scene__curtain-fabric--left {
+  transform: translateX(11.25%) scaleX(1.22);
+}
+
+.dinner-scene__curtains[data-closed='true'] .dinner-scene__curtain-fabric--right {
+  transform: translateX(-12.5%) scaleX(1.43);
+}
+
+.dinner-scene__curtain-chandelier {
+  clip-path: polygon(49.2% 0, 50.55% 0, 50.55% 4.3%, 52.3% 4.3%, 54% 7.5%, 55.35% 12.35%, 55.35% 13.35%, 52.1% 13.35%, 51.4% 16.15%, 48.45% 16.15%, 47.7% 13.35%, 44.6% 13.35%, 44.6% 12.35%, 46% 7.5%, 47.6% 4.3%, 49.2% 4.3%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinner-scene__curtains { --curtain-duration: 0ms; }
+}
+
+.dinner-scene .room-lighting {
+  z-index: 90;
+}

@@ -1,0 +1,126 @@
+.antenna-tablet-root {
+  --at-ink: #e8f4ff;
+  --at-muted: #93adc4;
+  --at-cyan: #62c9e8;
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--at-ink);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  user-select: none;
+}
+.antenna-tablet-root.is-hidden { visibility: hidden; }
+.antenna-tablet-root button { font: inherit; color: inherit; }
+.antenna-tablet-peek {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 2;
+  right: 3.2%;
+  bottom: -1.7%;
+  width: 23%;
+  height: 12%;
+  min-height: 34px;
+  border: 1px solid #718398;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(145deg, #313d4d, #141d2a 66%);
+  box-shadow: 0 -7px 22px #09111c80, inset 0 1px #ffffff30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #b7c8d8 !important;
+  letter-spacing: .16em;
+  font-size: clamp(8px, 1.15cqw, 12px) !important;
+  cursor: grab;
+  touch-action: none;
+}
+.antenna-tablet-peek-led { width: 7px; height: 7px; border-radius: 50%; background: #54c9a0; box-shadow: 0 0 10px #54c9a0; }
+.antenna-tablet-peek-grip { position: absolute; top: 7px; width: 34px; height: 3px; border-radius: 4px; background: #b5c5d0; opacity: .7; }
+.antenna-tablet {
+  pointer-events: auto;
+  position: absolute;
+  left: 7.5%;
+  right: 7.5%;
+  bottom: 3%;
+  height: 91%;
+  box-sizing: border-box;
+  padding: clamp(8px, 1.25cqw, 14px);
+  border: 1px solid #9db1c2;
+  border-radius: clamp(12px, 2cqw, 23px);
+  background: linear-gradient(135deg, #263241, #111a26 38%, #202b39 100%);
+  box-shadow: 0 18px 48px #07111dcc, inset 0 1px #ffffff35, inset 0 -5px 12px #070d15;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, .8cqw, 10px);
+  transform: translateY(calc(100% + 24px));
+  transition: transform 280ms cubic-bezier(.2,.8,.2,1);
+}
+.antenna-tablet.is-open { transform: translateY(0); }
+.antenna-tablet.is-dragging { transition: none; }
+.antenna-tablet-header {
+  flex: 0 0 9%;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #60748a65;
+  touch-action: none;
+  cursor: grab;
+}
+.antenna-tablet-brand { display: flex; align-items: center; gap: 8px; font-size: clamp(8px, 1.2cqw, 13px); letter-spacing: .16em; font-weight: 750; }
+.antenna-tablet-brand small { color: #849eb4; letter-spacing: .08em; font-size: .82em; padding-left: 9px; border-left: 1px solid #52677b; }
+.antenna-tablet-mark { color: var(--at-cyan); font-size: 1.4em; }
+.antenna-tablet-status { display: flex; align-items: center; gap: 7px; color: var(--at-muted); letter-spacing: .12em; font-size: clamp(10px, 1.35cqw, 15px); }
+.antenna-tablet-status i { width: 6px; height: 6px; background: #718497; border-radius: 50%; }
+.antenna-tablet-status i.online { background: #63d7aa; box-shadow: 0 0 9px #63d7aa; }
+.antenna-tablet-fold { border: 0; background: transparent; color: #a7bfd1 !important; font-size: 22px !important; line-height: 1; cursor: pointer; }
+.antenna-tablet-content { flex: 1; min-height: 0; display: flex; gap: 1.2%; }
+.antenna-tablet-map-wrap { flex: 1 1 100%; min-width: 0; position: relative; overflow: hidden; border: 1px solid #5486a2; border-radius: 9px; background: #102a48; box-shadow: inset 0 0 22px #06192b; transition: flex-basis 180ms ease; }
+.antenna-tablet-map-wrap.terminal-open { flex-basis: 60%; }
+.antenna-tablet-map-top { height: 10%; min-height: 18px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; color: #aacde1; font-size: clamp(10px, 1.35cqw, 15px); font-weight: 700; letter-spacing: .15em; border-bottom: 1px solid #59a1c53b; background: #173752; }
+.antenna-tablet-live { color: #8ca9bb; font-size: .9em; }
+.antenna-tablet-map { display: block; width: 100%; height: 90%; }
+.antenna-tablet-zone { fill: #ff526d38; stroke: #ff627a; stroke-width: 4; }
+.antenna-tablet-sector { fill: #31a8ed61; stroke: #57c8ff; stroke-width: 5; stroke-linejoin: round; }
+.antenna-tablet-target { fill: none; stroke: #f2f7d3; stroke-width: 8; stroke-linejoin: round; filter: drop-shadow(0 0 5px #efffd0a0); }
+.antenna-tablet-station { fill: none; stroke: #ddf2ff; stroke-width: 5; stroke-linecap: round; }
+.antenna-tablet-station circle { fill: #66d3f0; stroke: #e9faff; stroke-width: 4; }
+.antenna-tablet-label { fill: #d7edfa; font: 700 20px ui-monospace, monospace; letter-spacing: 2px; }
+.antenna-tablet-map-empty { position: absolute; inset: 13% 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; background: transparent; color: #dcecf4; text-align: center; pointer-events: none; }
+.antenna-tablet-map-empty b { font-size: clamp(8px, 1.15cqw, 13px); letter-spacing: .16em; }
+.antenna-tablet-map-legend { position: absolute; left: 10px; bottom: 9px; display: flex; gap: clamp(8px, 1.3cqw, 16px); color: #afc8d7; font-size: clamp(8px, 1cqw, 12px); letter-spacing: .08em; pointer-events: none; }
+.antenna-tablet-map-legend span { display: flex; align-items: center; gap: 5px; }
+.antenna-tablet-map-legend i { width: 8px; height: 8px; display: inline-block; border-radius: 50%; }
+.antenna-tablet-map-legend i.goal { background: #f2f7d3; }.antenna-tablet-map-legend i.danger { background: #ff627a; }.antenna-tablet-map-legend i.signal { background: #57c8ff; }
+.antenna-tablet-terminal { flex: 0 0 38.8%; min-width: 0; border: 1px solid #425d6e; border-radius: 8px; background: #091722; display: flex; flex-direction: column; overflow: hidden; }
+.antenna-tablet-terminal-head { flex: 0 0 12%; min-height: 19px; display: flex; justify-content: space-between; align-items: center; padding: 0 9px; color: #72d6cf; background: #102833; border-bottom: 1px solid #345261; font: 700 clamp(10px, 1.2cqw, 14px) ui-monospace, monospace; letter-spacing: .08em; }
+.antenna-tablet-terminal-head button { border: 0; background: transparent; color: #9cb4bf; cursor: pointer; font-size: 18px; line-height: 1; }
+.antenna-tablet-terminal-body { flex: 1; overflow: auto; padding: 7px 9px; font: clamp(11px, 1.45cqw, 15px)/1.45 "SFMono-Regular", Consolas, monospace; color: #a6c4c7; }
+.antenna-tablet-terminal-body p { margin: 0 0 4px; }.antenna-tablet-terminal-body p.error { color: #ff7b83; }.antenna-tablet-terminal-body p.good { color: #77e7b5; font-weight: 700; }
+.antenna-tablet-progress { margin-top: 7px; height: 4px; overflow: hidden; border-radius: 5px; background: #253e4a; }.antenna-tablet-progress span { height: 100%; display: block; background: #5ad2dc; transition: width 100ms linear; box-shadow: 0 0 8px #5ad2dc; }
+.antenna-tablet-controls { flex: 0 0 12%; min-height: 34px; display: flex; justify-content: flex-end; align-items: center; gap: 9px; }
+.antenna-tablet-controls button { border-radius: 6px; padding: 0 16px; height: 80%; max-height: 42px; border: 1px solid #627e91; background: #263d50; color: #d9eaf4; font-weight: 750; font-size: clamp(10px, 1.35cqw, 15px); letter-spacing: .1em; cursor: pointer; transition: background 120ms, opacity 120ms; }
+.antenna-tablet-controls button:hover:not(:disabled) { background: #34566d; }
+.antenna-tablet-controls button:disabled { opacity: .48; cursor: default; }
+.antenna-tablet-controls .antenna-tablet-primary { min-width: 25%; border-color: #42a6c1; background: linear-gradient(180deg, #187b9c, #14556f); box-shadow: inset 0 1px #a5efff40; }
+.antenna-tablet-controls .antenna-tablet-terminal-toggle { min-width: 42px; padding: 0 10px; color: #8de3e2; font-family: ui-monospace, monospace; }
+.antenna-tablet-controls .antenna-tablet-disconnect.ready { border-color: #4bc88e; background: linear-gradient(180deg, #168353, #0d5a3d); color: #e6fff0; }
+@container (max-width: 620px) {
+  .antenna-tablet { left: 3%; right: 3%; padding: 7px; bottom: 2%; height: 94%; }
+  .antenna-tablet-peek { right: 3%; width: 28%; }
+  .antenna-tablet-brand { gap: 5px; letter-spacing: .1em; }
+  .antenna-tablet-brand small { padding-left: 5px; }
+  .antenna-tablet-controls { gap: 5px; }
+  .antenna-tablet-controls button { padding: 0 8px; letter-spacing: .04em; }
+  .antenna-tablet-map-legend { left: 6px; bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .antenna-tablet, .antenna-tablet-map-wrap, .antenna-tablet-controls button { transition: none; } }
+
+.antenna-tablet:not(.is-open) { visibility: hidden; }
+.antenna-tablet-fold { width: 44px; height: 100%; }
+.antenna-tablet-fold:disabled { opacity: .35; }
+.antenna-tablet-terminal-body { min-height: 0; overflow-wrap: anywhere; }
+.antenna-tablet-controls button { height: 100%; }
+.antenna-tablet-map-legend { background: #102a48dd; padding: 3px; }

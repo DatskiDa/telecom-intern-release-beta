@@ -1,0 +1,182 @@
+.antenna-journey {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: #101927;
+  color: #fff3da;
+  isolation: isolate;
+}
+
+.antenna-journey__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #536e79;
+  image-rendering: pixelated;
+}
+
+.antenna-journey__andrey,
+.antenna-journey__oleg {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  height: 42%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.antenna-journey__road {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  animation: antenna-journey-road 3.8s linear both;
+  image-rendering: pixelated;
+}
+
+.antenna-journey__scene.is-drive::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, #10243a20, transparent 56%, #10152168);
+  pointer-events: none;
+}
+
+.antenna-journey__service-van {
+  position: absolute;
+  z-index: 2;
+  left: 32%;
+  bottom: 8%;
+  width: 36%;
+  filter: brightness(88%) drop-shadow(0 .55cqh .35cqh #1118);
+  image-rendering: pixelated;
+}
+
+.antenna-journey__van-frame {
+  opacity: 0;
+  animation: antenna-journey-frames 160ms steps(1, end) infinite;
+}
+
+.antenna-journey__drive-timing {
+  animation: antenna-journey-out 450ms ease-in-out 3350ms both;
+}
+
+.antenna-journey__district {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.antenna-journey__mast-tower {
+  position: absolute;
+  z-index: 2;
+  left: 14%;
+  top: -19%;
+  width: 25%;
+  height: 93%;
+  border-inline: .8cqw solid #777c7b;
+  background: repeating-linear-gradient(0deg, transparent 0 11%, #626d70 11% 13%, transparent 13% 25%);
+  transform: perspective(35cqw) rotateY(-7deg);
+  box-shadow: inset .45cqw 0 #b5b4a6, inset -.45cqw 0 #454f54, 0 0 .6cqw #263c4a;
+}
+
+.antenna-journey__mast-tower i {
+  position: absolute;
+  left: -7%;
+  width: 114%;
+  height: 1.4%;
+  background: #7c8581;
+  box-shadow: 0 .35cqw #4c565a;
+}
+
+.antenna-journey__mast-tower i:nth-child(1) { top: 10%; transform: rotate(29deg); }
+.antenna-journey__mast-tower i:nth-child(2) { top: 30%; transform: rotate(-29deg); }
+.antenna-journey__mast-tower i:nth-child(3) { top: 50%; transform: rotate(29deg); }
+.antenna-journey__mast-tower i:nth-child(4) { top: 70%; transform: rotate(-29deg); }
+.antenna-journey__mast-tower i:nth-child(5) { top: 90%; transform: rotate(29deg); }
+
+.antenna-journey__mast-fence {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  bottom: 36%;
+  height: 20%;
+  border-top: .55cqw solid #545b59;
+  background: repeating-linear-gradient(90deg, transparent 0 4%, #68716f 4% 4.7%, transparent 4.7% 9%),
+    linear-gradient(180deg, #75827d28, #263b3840);
+}
+
+.antenna-journey__equipment-cabinet {
+  position: absolute;
+  z-index: 3;
+  left: 72%;
+  bottom: 29%;
+  width: 10%;
+  height: 24%;
+  border: .45cqw solid #475559;
+  background: linear-gradient(90deg, #869390 0 8%, #a9ada2 8% 86%, #737f7d 86%);
+  box-shadow: inset 0 0 0 .3cqw #c4c0ac, .5cqw .5cqw #26333699;
+}
+
+.antenna-journey__mast-andrey { left: 44%; top: 84%; transform: translateY(-100%) scaleX(-1); }
+.antenna-journey__mast-oleg { left: 60%; top: 84%; transform: translateY(-100%) scaleX(-1); }
+
+.antenna-journey__fade {
+  position: absolute;
+  z-index: 90;
+  inset: 0;
+  background: #06080d;
+  pointer-events: none;
+}
+
+.antenna-journey__fade--reveal { animation: antenna-journey-reveal 550ms ease-out both; }
+.antenna-journey__fade--out { animation: antenna-journey-out 500ms ease-in-out both; }
+
+.antenna-journey[data-paused='true'] :is(.antenna-journey__road, .antenna-journey__drive-timing, .antenna-journey__fade) {
+  animation-play-state: paused;
+}
+
+.antenna-journey[data-paused='true'] .antenna-journey__van-frame { animation-play-state: paused; }
+
+@keyframes antenna-journey-road { to { background-position: -180cqh 0; } }
+@keyframes antenna-journey-frames { 50% { opacity: 1; } }
+.is-mast .antenna-journey__fade--out { animation-duration: 900ms; }
+@keyframes antenna-journey-reveal { 0%, 15% { opacity: 1; } to { opacity: 0; } }
+@keyframes antenna-journey-out { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-aspect-ratio: 4 / 3) {
+  .antenna-journey__service-van { width: 44%; left: 28%; }
+  .antenna-journey__mast-andrey, .antenna-journey__mast-oleg { height: 37%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antenna-journey__road { animation-duration: 1ms; }
+  .antenna-journey__van-frame { animation: none; }
+  .antenna-journey__drive-timing,
+  .antenna-journey__fade,
+  .is-mast .antenna-journey__fade--out { animation-duration: 1ms; animation-delay: 0s; }
+}
+
+.antenna-journey__mast-tower::after {
+  content: '';
+  position: absolute;
+  inset: 0 34%;
+  border-inline: .55cqw solid #435069;
+  background: repeating-linear-gradient(#a9b5c7 0 1%, #444e64 1% 1.8%, transparent 1.8% 5%);
+  box-shadow: .3cqw 0 #c2c9d3, -.3cqw 0 #c2c9d3;
+}
+.antenna-journey__scene.is-lounge { display: grid; place-items: center; background: #080d1a; }
+.antenna-journey .morning-scene__thought { z-index: 8; }
+.antenna-journey__equipment-cabinet::before {
+  content: '';
+  position: absolute;
+  inset: 12% 20% 62%;
+  background: repeating-linear-gradient(#4c5768 0 10%, transparent 10% 27%);
+}
+.antenna-journey__scene .center-visit__travel-dots { z-index: 5; }

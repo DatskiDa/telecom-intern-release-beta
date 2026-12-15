@@ -1,0 +1,382 @@
+.mobile-controls {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .game-shell > .developer-case-skip { display: none; }
+
+  html,
+  body,
+  #root,
+  .game-shell {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .mobile-controls {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .ant-monday[data-embedded="true"] .ant-pause { display: none; }
+
+  .mobile-controls__rotate-lock {
+    display: none;
+  }
+
+  .mobile-controls__top-bar {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 62;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .mobile-controls__top-btn {
+    pointer-events: auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(236, 212, 179, 0.45);
+    background: rgba(13, 18, 28, 0.72);
+    color: #f3e4cc;
+    font: 700 15px/1 system-ui, sans-serif;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+    touch-action: none;
+  }
+
+  .mobile-controls__dpad {
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 61;
+    pointer-events: none;
+    display: grid;
+    grid-template-columns: repeat(3, clamp(48px, 13dvh, 62px));
+    grid-template-rows: repeat(3, clamp(48px, 13dvh, 62px));
+    gap: 6px;
+    opacity: 0.78;
+  }
+
+  .mobile-controls__btn {
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 1.5px solid rgba(236, 212, 179, 0.48);
+    background: rgba(13, 18, 28, 0.76);
+    color: #f3e4cc;
+    font-size: 20px;
+    line-height: 1;
+    backdrop-filter: blur(4px);
+    touch-action: none;
+  }
+
+  .mobile-controls__btn:active,
+  .mobile-controls__action:active,
+  .mobile-controls__top-btn:active {
+    background: rgba(236, 212, 179, 0.28);
+    transform: scale(0.94);
+  }
+
+  .mobile-controls__btn--up { grid-column: 2; grid-row: 1; }
+  .mobile-controls__btn--left { grid-column: 1; grid-row: 2; }
+  .mobile-controls__btn--right { grid-column: 3; grid-row: 2; }
+  .mobile-controls__btn--down { grid-column: 2; grid-row: 3; }
+
+  .mobile-controls__action {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    z-index: 61;
+    pointer-events: auto;
+    width: clamp(60px, 16dvh, 72px);
+    height: clamp(60px, 16dvh, 72px);
+    border-radius: 50%;
+    border: 2px solid rgba(242, 200, 138, 0.85);
+    background: rgba(19, 27, 41, 0.84);
+    color: #ffe3b3;
+    font: 700 24px/1 system-ui, sans-serif;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(4px);
+    touch-action: none;
+    animation: mobile-action-in 140ms ease-out both;
+  }
+
+  @keyframes mobile-action-in {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Compact UI, larger in-game phone, and adapted mini-games on mobile landscape screens */
+  @media (max-height: 520px) {
+    .vn-dialog__layout {
+      padding: 6px max(12px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right)) !important;
+      gap: 6px !important;
+    }
+
+    .vn-dialog__line {
+      gap: 4px !important;
+    }
+
+    .vn-dialog__speaker {
+      font-size: 11px !important;
+    }
+
+    .vn-dialog__text {
+      font-size: 13px !important;
+      line-height: 1.4 !important;
+      min-block-size: 0;
+      max-block-size: 30dvh;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .vn-dialog__next,
+    .vn-dialog__choice {
+      padding: 4px 8px !important;
+      font-size: 12px !important;
+      min-height: 40px !important;
+    }
+
+    .scene-objective {
+      padding: 4px 8px !important;
+    }
+
+    .scene-objective [role='status'] {
+      font-size: 11px !important;
+    }
+
+    .morning-phone-shot__grip {
+      display: none !important;
+    }
+
+    .morning-phone {
+      border: 2px solid rgba(164, 223, 205, 0.28);
+      border-radius: 18px !important;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Case 2: CallsRestoration */
+    .restoration-case {
+      font-size: 12px !important;
+    }
+
+    .restoration-case__header {
+      padding: 6px 104px 6px 10px !important;
+      gap: 6px !important;
+    }
+
+    .restoration-case button {
+      min-height: 34px;
+      padding: 4px 10px !important;
+    }
+
+    .restoration-terminal,
+    .restoration-modal {
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Case 5: FiberBreakCase */
+    .fiber-case {
+      font-size: 13px !important;
+    }
+
+    .fiber-case__hint {
+      max-width: calc(100vw - 120px);
+      font-size: 12px !important;
+      padding: 4px 10px !important;
+    }
+
+    .fiber-case button {
+      min-height: 36px;
+      padding: 5px 10px !important;
+    }
+
+    /* Case 7: ChannelOverloadCase */
+    .overload-case {
+      font-size: 12px !important;
+    }
+
+    .overload-console {
+      width: 100vw !important;
+      height: 100dvh !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+    }
+
+    .overload-console__header {
+      padding: 6px 104px 6px 10px !important;
+      gap: 6px !important;
+    }
+
+    .overload-console button,
+    .overload-console select,
+    .overload-console input {
+      min-height: 34px;
+    }
+
+    /* Fallback map view & menus */
+    .calls-case {
+      padding: 8px 104px 8px 10px !important;
+      gap: 8px !important;
+      overflow-y: auto;
+    }
+
+    .pause-menu__panel {
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+/* Landscape-only lock screen when phone is held vertically */
+@media (pointer: coarse) and (orientation: portrait) {
+  .mobile-controls {
+    display: block;
+  }
+
+  .mobile-controls__rotate-lock {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: auto;
+    padding: 24px;
+    background: rgba(10, 14, 22, 0.96);
+    backdrop-filter: blur(8px);
+  }
+
+  .mobile-controls__rotate-card {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    max-width: 280px;
+    padding: 24px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(236, 212, 179, 0.35);
+    background: rgba(19, 27, 41, 0.92);
+    color: #f3e4cc;
+    text-align: center;
+  }
+
+  .mobile-controls__rotate-icon {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .mobile-controls__rotate-title {
+    margin: 0;
+    font: 700 16px/1.3 system-ui, sans-serif;
+  }
+
+  .mobile-controls__rotate-sub {
+    margin: 0;
+    font: 400 13px/1.4 system-ui, sans-serif;
+    color: rgba(243, 228, 204, 0.72);
+  }
+
+  .developer-case-skip,
+  .mobile-controls__top-bar,
+  .mobile-controls__dpad,
+  .mobile-controls__action {
+    display: none !important;
+  }
+}
+
+/* Keep drawing areas stable and let text panels scroll on short touch screens. */
+@media (orientation: landscape) and (max-width: 950px) and (max-height: 520px) {
+  :root { --mobile-control-clearance: calc(max(8px, env(safe-area-inset-right)) + 90px); }
+  :root .mobile-controls__top-bar { gap: 5px; top: max(5px, env(safe-area-inset-top)); }
+  :root .mobile-controls__top-btn { width: 40px; height: 40px; }
+  :root .mobile-controls__dpad { bottom: max(8px, env(safe-area-inset-bottom)); gap: 3px; }
+  :root .mobile-controls__action { bottom: max(10px, env(safe-area-inset-bottom)); }
+  :root .morning-scene__thought button { min-height: 40px; }
+  :root .morning-scene__thought p { max-block-size: 34dvh; overflow: auto; touch-action: pan-y; }
+
+  :root .ant-guide, :root .ant-pause { min-width: 40px; min-height: 40px; }
+  :root .antenna-tablet-controls { min-height: 40px; }
+  :root .antenna-tablet-fold { min-height: 36px; }
+  :root .ant-modal section { width: min(86vw, 650px); max-height: 90dvh; touch-action: pan-y; }
+  :root .ant-stage:has(.ant-modal) { touch-action: auto; }
+
+  :root .restoration-case__header > .restoration-case__indicators { flex-wrap: wrap; }
+  :root .restoration-terminal__commands button { flex-shrink: 0; }
+  :root .restoration-terminal__entry { min-width: 0; }
+
+  :root .wf { grid-template-columns: minmax(0, 1fr) minmax(8rem, 26%); grid-template-rows: minmax(0, 1fr); }
+  :root .wf-plan { min-width: 0; }
+  :root .wf aside { min-width: 0; min-height: 0; overflow: auto; touch-action: pan-y; }
+  :root .wf aside > * { flex-shrink: 0; }
+  :root .wf aside strong { margin-block-start: max(2.75rem, 6cqw); }
+  :root .wf :is(aside, article) button, :root .wf-guide button { min-height: 38px; }
+  :root .wf article, :root .wf-guide { max-height: calc(100% - 12px); }
+  :root .wf-device { width: min(78cqw, 30rem); }
+  :root .wf-guide { width: min(72cqw, 34rem); }
+  :root .wf-editor { flex-wrap: wrap; }
+  :root .wf-editor label { flex-basis: 10rem; }
+
+  :root .dhcp-console { inset-block-start: max(3dvh, env(safe-area-inset-top)); overscroll-behavior: contain; }
+  :root .dhcp-console > header { padding-inline-end: var(--mobile-control-clearance); }
+
+  :root .fiber-monitor header, :root .fiber-monitor[data-monitor=console] header { padding-inline-end: var(--mobile-control-clearance); }
+  :root .fiber-console__commands button { flex-shrink: 0; }
+  :root .fiber-result { max-height: 82dvh; overflow: auto; touch-action: pan-y; }
+
+  :root .outage header { padding-inline-end: var(--mobile-control-clearance); }
+  :root .outage :is(nav, header) button { min-height: 40px; }
+  :root .outage :is(.outage-map, .outage-work .outage-map, .outage-plan + .outage-work .outage-map) {
+    height: max(205px, calc(100dvh - 170px));
+  }
+  :root .outage-map button { min-width: 0; }
+
+  :root .overload-console__content { touch-action: pan-y; overscroll-behavior: contain; }
+  :root .overload-console__header nav { flex-wrap: wrap; }
+  :root .overload-console__dialog { overscroll-behavior: contain; touch-action: pan-y; }
+
+  :root .bench .corner-help { min-width: 40px; min-height: 40px; font-size: 14px; top: 14%; }
+  :root .bench-guide-bar { font-size: clamp(11px, 1.85cqw, 14px); max-width: 83%; }
+  :root .bench .panel-port-btn { min-width: 26px; min-height: 28px; }
+  :root .bench .tester-btn { min-width: 34px; min-height: 34px; translate: -20% -20%; font-size: 11px; }
+  :root .bench .connector-btn { min-width: 30px; }
+  :root .conn-num, :root .tool-tag, :root .tester-lcd output { font-size: max(10px, 1.25cqw); }
+  :root .ocular-tag, :root .ocular-loss, :root .ocular-tip, :root .ocular-focus, :root .bench .ocular-btn { font-size: max(12px, 1.35cqw); }
+  :root .ocular-left { width: 23%; }
+  :root .ocular-right { width: 23%; top: 18%; }
+  :root .ocular-focus input { min-height: 32px; }
+  :root .bench .ocular-btn { min-height: 38px; }
+  :root .bench-overlay article { max-height: calc(100dvh - 36px); touch-action: pan-y; }
+
+  :root .bs-app { grid-template-rows: minmax(38px, auto) auto minmax(0, 1fr) minmax(24px, auto); }
+  :root .bs header { padding-inline-end: var(--mobile-control-clearance); }
+  :root .bs-app nav { overflow-x: auto; touch-action: pan-x; justify-content: flex-start; }
+  :root .bs-app nav button { flex: 0 0 auto; min-height: 38px; }
+  :root .bs aside, :root .bs-view, :root .bs article { overscroll-behavior: contain; }
+  :root .bs-grid { min-height: 9.5rem; }
+  :root .bs-map section { min-width: 0; }
+
+  :root .fiber-planning__program { padding-inline: max(.4rem, env(safe-area-inset-left)) max(.4rem, env(safe-area-inset-right)); }
+  :root .fiber-planning__topbar { padding-inline-end: var(--mobile-control-clearance); }
+  :root .fiber-planning__toolbar > button { min-height: 40px; }
+  :root .fiber-planning__toolbar { padding-block-end: max(.3rem, env(safe-area-inset-bottom)); }
+  :root .fiber-planning__stage-result { flex-wrap: wrap; }
+
+  :root .center-meeting__paper { touch-action: pan-y; }
+  :root .center-meeting__paper label { min-height: 36px; }
+  :root .skip-transition-hint.developer-case-skip { min-height: 28px; }
+}

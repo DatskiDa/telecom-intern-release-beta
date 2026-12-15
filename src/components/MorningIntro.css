@@ -1,0 +1,427 @@
+.dinner-scene.morning-scene {
+  flex: 1;
+  background: #101523;
+}
+
+.morning-scene::before {
+  background-image: linear-gradient(#11182471, #111824cc), var(--morning-background);
+}
+
+.morning-scene[data-location='bedroom']::before {
+  background-image: linear-gradient(#101523d6, #101523f2), var(--morning-background);
+}
+
+
+
+.morning-scene[data-location='hallway'] .dinner-scene__background {
+  filter: brightness(.78) saturate(.78);
+}
+
+.morning-scene .morning-scene__hero {
+  width: var(--standing-hero-width);
+  left: 44%;
+  bottom: 3.5%;
+  z-index: 3;
+}
+
+.morning-scene:not(:is([data-location='bathroom'], [data-location='street'], [data-location='courtyard'])) .morning-scene__hero[data-breathing='hero'] {
+  animation: none;
+}
+
+.morning-scene:is([data-beat='getUp'], [data-beat='bedroomWalk'], [data-beat='leaveBedroom']) .morning-scene__hero {
+  bottom: 17%;
+}
+
+.morning-scene[data-beat='getUp'] .morning-scene__hero {
+  transform-origin: center bottom;
+  animation: morning-get-up 660ms steps(9, end) both;
+}
+
+.morning-scene[data-location='hallway'] .morning-scene__hero {
+  width: var(--standing-hero-width);
+  left: 12%;
+  bottom: 5%;
+}
+
+.morning-scene[data-location='bathroom'] .morning-scene__hero { left: 48%; bottom: 12%; }
+.morning-scene[data-location='stairwell'] .morning-scene__hero { left: 84%; bottom: 10%; }
+.morning-scene:is([data-beat='stairUpper'], [data-beat='stairLower'], [data-beat='returnStairUpper'], [data-beat='returnStairLower']) .morning-scene__hero {
+  z-index: 3;
+  transform-origin: center bottom;
+  translate: -50% 0;
+  transform: none;
+}
+
+.morning-scene:is([data-beat='stairUpper'], [data-beat='stairLower'], [data-beat='returnStairUpper'], [data-beat='returnStairLower']) .morning-scene__hero[data-facing='left'] {
+  transform: scaleX(-1);
+}
+
+/* Preserve the foreground rail from the same background as the stair treads. */
+.morning-scene .morning-scene__stair-rail {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.morning-scene__handrail-upper {
+  clip-path: polygon(
+    39.4% 7.2%, 41.4% 7.2%, 24.8% 29.7%, 21% 50.7%,
+    19.7% 50.4%, 23.1% 28.7%, 23.7% 27.1%
+  );
+}
+
+.morning-scene__handrail-lower {
+  clip-path: polygon(
+    21% 50.7%,
+    27.9% 59.2%, 27.9% 60.6%, 26.8% 61.3%,
+    26.8% 78.5%, 25.9% 78.5%, 25.9% 60.1%,
+    24.1% 58%, 24.1% 77.8%, 23.3% 77.8%, 23.3% 57%,
+    22.5% 56%, 22.5% 72.5%, 21.9% 72.5%, 21.9% 55.2%,
+    21.1% 54.1%, 21.1% 72.1%, 20.3% 72.1%, 20.3% 53.2%,
+    19.6% 52%, 19.7% 50.4%
+  );
+}
+
+.morning-scene__balusters {
+  clip-path: polygon(23.8% 29%, 40.8% 7.2%, 44% 7.2%, 44% 22%, 24% 51.6%);
+  mask-image: linear-gradient(90deg,
+    transparent 0 24.2%, #000 24.2% 25.1%,
+    transparent 25.1% 27.2%, #000 27.2% 28.3%,
+    transparent 28.3% 30.2%, #000 30.2% 31.2%,
+    transparent 31.2% 33.3%, #000 33.3% 34.3%,
+    transparent 34.3% 36.4%, #000 36.4% 37.4%,
+    transparent 37.4% 39.5%, #000 39.5% 40.6%,
+    transparent 40.6% 42.2%, #000 42.2% 43.2%, transparent 43.2%
+  );
+}
+
+.morning-scene[data-location='courtyard'] .morning-scene__hero {
+  left: 83%;
+  bottom: 9%;
+  width: calc(var(--standing-hero-width) * .72);
+}
+.morning-scene[data-location='school'] .morning-scene__hero {
+  left: 57%;
+  bottom: 12%;
+  width: calc(var(--standing-hero-width) * .68);
+}
+
+.morning-scene__fade {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  background: #080b12;
+  pointer-events: none;
+}
+
+.morning-scene:is([data-beat='dress'], [data-beat='undress']) .morning-scene__fade {
+  animation: morning-outfit-cover var(--outfit-cover-duration) linear both;
+}
+
+.morning-scene:is([data-beat='dressReady'], [data-beat='undressReady']) .morning-scene__fade {
+  animation: morning-outfit-reveal var(--outfit-reveal-duration) linear both;
+}
+
+@keyframes morning-outfit-cover {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes morning-outfit-reveal {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.morning-scene[data-beat='returnStairLower'] .morning-scene__stair-rail {
+}
+
+.morning-scene[data-beat='stairLower'] .morning-scene__stair-rail {
+}
+
+.morning-scene[data-beat='leaveBedroom'] .morning-scene__fade { animation: morning-fade-out 300ms both; }
+.morning-scene[data-beat='enterBathroom'] .morning-scene__fade { animation: morning-fade-out 300ms 170ms both; }
+.morning-scene[data-beat='leaveBathroom'] .morning-scene__fade { animation: morning-fade-out 360ms both; }
+.morning-scene[data-beat='exit'] .morning-scene__fade { animation: morning-fade-out 380ms 220ms both; }
+.morning-scene[data-beat='streetDoor'] .morning-scene__fade { animation: morning-fade-out 600ms both; }
+.morning-scene:is([data-beat='hallwayToBathroom'], [data-beat='bathroom'], [data-beat='hallway'], [data-beat='hallwayWork'],
+  [data-beat='stairUpper'], [data-beat='courtyard'], [data-beat='school']) .morning-scene__fade {
+  animation: morning-soft-light 480ms reverse both;
+}
+
+.morning-scene[data-beat='wait'] .morning-scene__beacon,
+.morning-scene[data-beat='camera'] .morning-scene__beacon {
+  box-shadow: 0 0 13px 5px #f9474285;
+}
+
+.morning-scene:is([data-beat='returnWait'], [data-beat='returnGreen']) .morning-scene__hero {
+  bottom: 18%;
+  width: calc(var(--standing-hero-width) * .65);
+}
+
+.morning-scene[data-crossed='true'] .morning-scene__hero {
+  left: 44%;
+  bottom: 18%;
+  width: calc(var(--standing-hero-width) * .65);
+}
+
+.morning-scene[data-beat='streetEdge'] .morning-scene__hero {
+  left: 92%;
+}
+
+.morning-scene[data-beat='enterSchool'] .morning-scene__hero {
+  animation: morning-school-door var(--school-door-duration) ease-in both;
+}
+
+.morning-scene[data-beat='leaveSchool'] .morning-scene__hero {
+  animation: morning-school-door var(--school-door-duration) ease-in reverse both;
+}
+
+@keyframes morning-school-door {
+  from { bottom: 12%; opacity: 1; }
+  68% { opacity: 1; }
+  to { bottom: 27%; opacity: 0; }
+}
+
+.morning-scene[data-blocked='true'] :is(.morning-scene__hero, .morning-scene__fade, .morning-scene__stair-rail) {
+  animation-play-state: paused;
+}
+
+.morning-scene__signal {
+  position: absolute;
+  z-index: 2;
+  left: 55.05%;
+  top: 53.6%;
+  width: clamp(4px, .75vw, 9px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #ff775d;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.morning-scene__signal[data-green='true'] {
+  top: 58.6%;
+  color: #8af3ab;
+}
+
+@keyframes morning-soft-light {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes morning-get-up {
+  0%, 30% { opacity: 0; translate: 10% 3%; }
+  65% { opacity: 1; }
+  100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes morning-fade-out {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morning-scene[data-beat] .morning-scene__hero,
+  .morning-scene[data-beat] .dinner-scene__background { animation: none; }
+  .morning-scene[data-beat] .morning-scene__fade { display: none; }
+}
+
+.morning-scene__beacon {
+  position: absolute;
+  z-index: 1;
+  left: 78.5%;
+  top: 4.45%;
+  width: .43%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #ff6a59;
+  box-shadow: 0 0 9px 3px #f947427e;
+  animation: morning-beacon 2.4s steps(1, end) infinite;
+}
+
+.morning-scene__breath {
+  position: absolute;
+  z-index: 4;
+  left: 59%;
+  top: 23%;
+  width: 14%;
+  aspect-ratio: 1.45;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 34% 60%, #e4edf4b5, transparent 62%),
+    radial-gradient(ellipse at 67% 40%, #e4edf477, transparent 64%);
+  animation: morning-breath 3.6s ease-out infinite;
+}
+
+.morning-scene__hero[data-heading='down'] .morning-scene__breath {
+  left: 46%;
+  --exhale-drift: 45%;
+}
+
+.morning-scene[data-blocked='true'] :is(.morning-scene__beacon, .morning-scene__breath) {
+  animation-play-state: paused;
+}
+
+@keyframes morning-beacon {
+  0%, 18% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes morning-breath {
+  0%, 12% { opacity: 0; translate: 0 0; scale: .55; }
+  23% { opacity: .85; }
+  55%, 100% { opacity: 0; translate: var(--exhale-drift, 130%) -75%; scale: 1.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morning-scene__beacon { animation: none; }
+  .morning-scene__breath { display: none; }
+}
+
+.morning-scene__thought {
+  position: absolute;
+  z-index: 7;
+  inset-inline: max(8px, calc((100% - 720px) / 2));
+  bottom: clamp(8px, 3dvh, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  box-sizing: border-box;
+  padding: clamp(7px, 1.6vmin, 14px);
+  border: 1px solid #bba082;
+  border-radius: 9px;
+  color: #ffefd7;
+  background: #101927ef;
+  font: clamp(.95rem, 2.8vmin, 1.25rem)/1.5 system-ui, sans-serif;
+}
+
+.morning-scene__thought p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.morning-scene__thought kbd,
+.morning-scene__guide kbd {
+  padding: 1px 5px;
+  border: 1px solid #bba082;
+  border-radius: 4px;
+  color: #fff1de;
+}
+
+.morning-scene__thought button { justify-self: end; }
+
+.morning-scene__guide {
+  position: absolute;
+  z-index: 7;
+  inset-inline: 8px;
+  width: fit-content;
+  max-width: min(22rem, calc(100% - 16px));
+  box-sizing: border-box;
+  margin-inline: auto;
+  bottom: clamp(8px, 3dvh, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 4px 8px;
+  border: 1px solid #bba082;
+  border-radius: 9px;
+  color: #ffefd7;
+  background: #101927ef;
+  font: .875rem/1.35 system-ui, sans-serif;
+}
+
+.morning-scene__guide kbd { margin-inline-start: 4px; white-space: nowrap; }
+.morning-scene__guide button kbd { color: inherit; border-color: #785e48; }
+.morning-scene[data-blocked='true'] .morning-scene__guide { visibility: hidden; }
+
+.school-daylight {
+  filter: brightness(1.48) saturate(.72) sepia(.12);
+}
+
+.morning-school__notification {
+  position: absolute;
+  left: 67%;
+  bottom: 35%;
+  z-index: 4;
+  display: grid;
+  gap: 5px;
+  width: max-content;
+  max-width: min(22cqw, 160px);
+}
+
+.morning-school__vibration {
+  position: relative;
+  padding: .5em .7em;
+  border: 1px solid #deb778;
+  border-radius: .65em;
+  background: #fff3da;
+  color: #272037;
+  box-shadow: 0 2px 6px #17172180;
+  font: 700 clamp(.62rem, 2cqw, .95rem)/1.2 system-ui, sans-serif;
+}
+
+.morning-school__vibration::after {
+  content: '';
+  position: absolute;
+  top: 72%;
+  right: 98%;
+  width: 1.65em;
+  height: 1.35em;
+  background: #ffce63;
+  clip-path: polygon(100% 0, 27% 31%, 53% 47%, 0 100%, 80% 65%, 57% 42%);
+  pointer-events: none;
+}
+
+.morning-school__notification .morning-story-button {
+  padding: .4em .5em;
+  font-size: clamp(.62rem, 1.8cqw, .82rem);
+}
+
+.morning-scene[data-afternoon='true'] .dinner-scene__background {
+  filter: brightness(1.37) saturate(.83) sepia(.1);
+}
+
+.morning-scene[data-afternoon='true'][data-location='courtyard'] .dinner-scene__background {
+  filter: brightness(1.7) saturate(.8) sepia(.12);
+}
+
+.morning-scene .morning-return__dad {
+  z-index: 3;
+  width: auto;
+  height: 60%;
+  /* Keep the soles on the 5% walking line after accounting for the PNG margin. */
+  bottom: 1%;
+  pointer-events: none;
+}
+
+.morning-scene .morning-return__backpack {
+  position: absolute;
+  z-index: 2;
+  left: var(--return-backpack-left);
+  bottom: var(--return-backpack-depth);
+  width: var(--return-backpack-width);
+}
+
+.morning-scene__thought[data-speaker='true'] strong { color: #ffce93; }
+
+.morning-weekend {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: #07090d;
+  color: #fff3da;
+  font: 700 clamp(.85rem, 3vw, 1.5rem)/1.3 system-ui, sans-serif;
+  text-align: center;
+  animation: morning-weekend-in .5s ease both;
+}
+
+@keyframes morning-weekend-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .morning-weekend { animation: none; }
+}

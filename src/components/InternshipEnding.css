@@ -1,0 +1,283 @@
+.internship-ending {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #060914;
+  color: #eef7fc;
+}
+
+.internship-ending__lobby {
+  position: absolute;
+  width: min(100%, 200dvh);
+  aspect-ratio: 2;
+}
+
+.internship-ending__lobby-background { display: block; width: 100%; }
+
+.internship-ending__andrey,
+.internship-ending__hero {
+  position: absolute;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.internship-ending__andrey {
+  left: 45%;
+  top: 81%;
+  height: 36%;
+  transform: translate(-50%, -100%) scaleX(-1);
+}
+
+.internship-ending__hero { width: 16%; }
+
+.internship-ending--office .morning-scene__thought[data-speaker='true'] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: .75rem;
+}
+
+.internship-ending--office .morning-scene__thought p {
+  grid-row: 2;
+  grid-column: 1;
+  min-height: 0;
+}
+
+.internship-ending--office .morning-scene__thought button {
+  grid-area: 1 / 2 / 3;
+  align-self: end;
+}
+
+.internship-ending__arrival,
+.internship-ending__black {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  background: #050811;
+}
+
+.internship-ending__arrival {
+  pointer-events: none;
+  animation: internship-office-reveal ease-out both;
+}
+
+.internship-ending[data-paused="true"] .internship-ending__arrival,
+.internship-ending[data-paused="true"] .internship-ending__district * {
+  animation-play-state: paused;
+}
+
+@keyframes internship-office-reveal {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.internship-ending__district {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.internship-ending__star {
+  animation: ending-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes ending-twinkle {
+  0%, 100% { opacity: 0.26; }
+  50% { opacity: 0.98; }
+}
+
+.internship-ending__aurora {
+  transform-origin: 640px 180px;
+  animation: ending-aurora 11s ease-in-out infinite alternate;
+}
+
+@keyframes ending-aurora {
+  0% { transform: translate(-22px, 0) scaleY(0.96); }
+  100% { transform: translate(26px, -10px) scaleY(1.06); }
+}
+
+.internship-ending__beacon {
+  animation: ending-beacon 2.4s ease-in-out infinite;
+}
+
+@keyframes ending-beacon {
+  0%, 100% { opacity: 0.98; }
+  45%, 65% { opacity: 0.24; }
+}
+
+.internship-ending__rays {
+  transform-origin: 640px 408px;
+  animation: ending-rays 7s ease-in-out infinite alternate;
+}
+
+@keyframes ending-rays {
+  0% { opacity: 0.32; transform: scale(0.98); }
+  100% { opacity: 0.52; transform: scale(1.04); }
+}
+
+.internship-ending__smoke {
+  animation: ending-smoke 5s ease-in-out infinite alternate;
+}
+
+@keyframes ending-smoke {
+  0% { transform: translate(0, 0); opacity: 0.16; }
+  100% { transform: translate(5px, -8px); opacity: 0.28; }
+}
+
+.internship-ending__road-dashes {
+  animation: ending-road-flow 1.8s linear infinite;
+}
+
+@keyframes ending-road-flow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+.internship-ending__mote {
+  animation: ending-mote-rise 5.4s ease-in-out infinite;
+}
+
+@keyframes ending-mote-rise {
+  0% { opacity: 0; transform: translate(0, 14px); }
+  25% { opacity: 0.82; }
+  80% { opacity: 0.52; }
+  100% { opacity: 0; transform: translate(12px, -88px); }
+}
+
+.internship-ending__flake {
+  animation: ending-snow-fall 13s linear infinite;
+}
+
+@keyframes ending-snow-fall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(34px, 378px); }
+  100% { transform: translate(62px, 756px); }
+}
+
+.internship-ending--final {
+  align-items: start;
+  justify-items: center;
+}
+
+.internship-ending__message {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(1.35rem, 6.8dvh, 4.4rem);
+  width: min(41rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  text-align: center;
+}
+
+.internship-ending__card {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  padding: clamp(1rem, 2.5vw, 1.85rem) clamp(1.25rem, 3.6vw, 2.4rem);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 222, 166, 0.3);
+  background: linear-gradient(180deg, rgba(10, 17, 35, 0.7), rgba(7, 12, 26, 0.82));
+  box-shadow:
+    0 18px 48px rgba(3, 6, 16, 0.58),
+    inset 0 1px 0 rgba(160, 236, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.internship-ending__eyebrow {
+  font-size: clamp(.68rem, 1.15vw, .84rem);
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #f4d092;
+  text-shadow: 0 0 14px rgba(244, 208, 146, 0.35);
+}
+
+.internship-ending__divider {
+  position: relative;
+  width: min(14rem, 58%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 235, 255, 0.78), rgba(255, 217, 146, 0.9), rgba(138, 235, 255, 0.78), transparent);
+}
+
+.internship-ending__divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #fff4d6;
+  box-shadow: 0 0 10px #8ceeff;
+}
+
+.internship-ending__message p {
+  margin: .15rem 0 .45rem;
+  color: #f3f8ff;
+  font-size: clamp(1rem, 2.25vw, 1.52rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-shadow: 0 2px 14px rgba(4, 8, 20, 0.75);
+}
+
+.internship-ending__card .internship-ending__menu-btn {
+  margin-top: .2rem;
+  padding: .68em 1.65em;
+  border: 1px solid rgba(249, 209, 137, 0.82);
+  border-radius: .55rem;
+  background: linear-gradient(180deg, rgba(44, 80, 122, 0.94), rgba(25, 49, 80, 0.97));
+  color: #fffaf0;
+  font-weight: 600;
+  letter-spacing: .02em;
+  box-shadow: 0 6px 22px rgba(4, 10, 24, 0.48), 0 0 18px rgba(132, 232, 255, 0.2);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  animation: ending-btn-in .45s ease-out both;
+}
+
+.internship-ending__card .internship-ending__menu-btn:hover:not(:disabled),
+.internship-ending__card .internship-ending__menu-btn:focus-visible:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #ffe6b3;
+  background: linear-gradient(180deg, rgba(56, 98, 145, 0.96), rgba(32, 62, 100, 0.98));
+  box-shadow: 0 8px 26px rgba(4, 10, 24, 0.56), 0 0 22px rgba(255, 216, 142, 0.38);
+}
+
+@keyframes ending-btn-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-height: 460px) {
+  .internship-ending__message {
+    margin-top: clamp(.75rem, 5dvh, 1.6rem);
+  }
+  .internship-ending__card {
+    gap: .45rem;
+    padding: .75rem 1.2rem;
+  }
+  .internship-ending__message p {
+    margin: 0 0 .2rem;
+    font-size: clamp(.9rem, 2.2vw, 1.15rem);
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .internship-ending__arrival { display: none; }
+  .internship-ending__star,
+  .internship-ending__aurora,
+  .internship-ending__beacon,
+  .internship-ending__rays,
+  .internship-ending__smoke,
+  .internship-ending__road-dashes,
+  .internship-ending__mote,
+  .internship-ending__flake,
+  .internship-ending__menu-btn {
+    animation: none;
+  }
+}

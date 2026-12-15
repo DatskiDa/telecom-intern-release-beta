@@ -1,0 +1,10 @@
+{
+  "name": "За пределами вышки",
+  "short_name": "За пределами вышки",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d1321",
+  "theme_color": "#0d1321",
+  "lang": "ru"
+}

@@ -1,0 +1,160 @@
+.morning-scene__sprite,
+.morning-costume img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.morning-scene__sprite {
+  position: relative;
+  z-index: 1;
+}
+
+.morning-costume {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.morning-costume img {
+  /* The jacket uses the same silhouette and walk frame as the actor. */
+  clip-path: inset(32% 0 34%);
+  filter: hue-rotate(-21deg) saturate(1.37) brightness(.72);
+}
+
+.morning-brushing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.morning-bathroom__reflection {
+  position: absolute;
+  left: 42.8%;
+  top: 24%;
+  width: 14.3%;
+  height: 24%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.morning-bathroom__reflection img {
+  position: absolute;
+  width: 129%;
+  translate: -50% 0;
+  top: 18%;
+  image-rendering: pixelated;
+  opacity: .73;
+  filter: saturate(.66) brightness(.88);
+}
+
+.morning-bathroom__reflection img[data-mirrored='true'] { rotate: y 180deg; }
+
+.morning-brushing__gesture { position: absolute; inset: 0; }
+.morning-brushing__hand {
+  position: absolute;
+  left: 55%;
+  top: 50%;
+  width: 12%;
+  height: 14%;
+  background: #ba8868;
+  box-shadow: inset -.18cqw -.18cqw #815741;
+  transform-origin: right bottom;
+  animation: morning-brush-motion var(--toothbrushing-duration) steps(2, end) both;
+}
+.morning-brushing__toothbrush {
+  position: absolute;
+  right: 45%;
+  top: 4%;
+  width: 200%;
+  height: 29%;
+  background: linear-gradient(90deg, #e0f4ec 0 29%, #72c1b0 29% 82%, #477f77 82%);
+}
+.morning-brushing__foam {
+  position: absolute;
+  left: 46%;
+  top: 48%;
+  width: 5%;
+  aspect-ratio: 1;
+  background: #e0f2ef;
+  box-shadow: .3cqw -.16cqw #cee7e7, -.19cqw .24cqw #c9dbdd;
+  animation: morning-brush-foam var(--toothbrushing-duration) steps(1, end) both;
+}
+.morning-brushing__water {
+  position: absolute;
+  left: 49.9%;
+  top: 55.8%;
+  width: .43%;
+  height: 4.2%;
+  background: repeating-linear-gradient(#bddef0df 0 24%, #6dabcb9c 24% 51%, #d2edfbc9 51% 74%);
+  animation: morning-tap-flow var(--toothbrushing-duration) steps(1, end) both,
+    morning-running-water 230ms steps(3, end) infinite;
+}
+.morning-brushing__splash {
+  position: absolute;
+  left: 49.35%;
+  top: 59.8%;
+  width: 1.5%;
+  height: 1%;
+  background: #a6d3de;
+  clip-path: polygon(0 70%, 20% 35%, 35% 70%, 55% 0, 72% 70%, 89% 32%, 100% 70%, 100% 100%, 0 100%);
+  animation: morning-tap-flow var(--toothbrushing-duration) steps(1, end) both;
+}
+@keyframes morning-brush-motion {
+  0% { opacity: 0; transform: translate(90%, 185%) rotate(25deg); }
+  7% { opacity: 1; transform: translate(55%, 115%) rotate(18deg); }
+  15%, 27%, 39%, 51% { opacity: 1; transform: translate(-22%, -5%) rotate(-9deg); }
+  21%, 33%, 45%, 57% { opacity: 1; transform: translate(24%, 9%) rotate(5deg); }
+  66%, 86% { opacity: 1; transform: translate(60%, 115%) rotate(22deg); }
+  100% { opacity: 0; transform: translate(90%, 185%) rotate(25deg); }
+}
+@keyframes morning-brush-foam {
+  0%, 21%, 76%, 100% { opacity: 0; }
+  32%, 45%, 57%, 69% { opacity: .9; }
+}
+@keyframes morning-tap-flow {
+  0%, 91%, 100% { opacity: 0; }
+  66% { opacity: .9; }
+}
+@keyframes morning-running-water { to { background-position: 0 65%; } }
+
+.morning-scene[data-blocked='true'] :is(.morning-brushing__hand, .morning-brushing__foam, .morning-brushing__water, .morning-brushing__splash) {
+  animation-play-state: paused;
+}
+
+.morning-scene .morning-courtyard__beacon {
+  left: 87.2%;
+  top: 32.8%;
+  width: .33%;
+  box-shadow: 0 0 5px 1px #ff725e88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morning-brushing__hand,
+  .morning-brushing__foam,
+  .morning-brushing__water,
+  .morning-brushing__splash { animation: none; }
+}
+
+.morning-scene[data-beat='brush'] .morning-bathroom__reflection img {
+  animation: morning-brush-rinse-reflection var(--toothbrushing-duration) steps(3, end) both;
+}
+.morning-scene[data-beat='brush'] .morning-scene__sprite {
+  animation: morning-brush-rinse-hero var(--toothbrushing-duration) steps(3, end) both;
+  transform-origin: center bottom;
+}
+.morning-scene[data-blocked='true'][data-beat='brush'] :is(.morning-bathroom__reflection img, .morning-scene__sprite) {
+  animation-play-state: paused;
+}
+@keyframes morning-brush-rinse-reflection {
+  0%, 65%, 92%, 100% { translate: -50% 0; }
+  76%, 85% { translate: -50% 8%; }
+}
+@keyframes morning-brush-rinse-hero {
+  0%, 65%, 92%, 100% { scale: 1; }
+  76%, 85% { scale: 1 .92; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morning-scene[data-beat='brush'] :is(.morning-bathroom__reflection img, .morning-scene__sprite) { animation: none; }
+}

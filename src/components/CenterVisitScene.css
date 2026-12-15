@@ -1,0 +1,179 @@
+.center-visit { flex: 1; background: #101523; }
+.center-visit::before { background: radial-gradient(ellipse at center, #3e4056, #101523 80%); }
+
+.center-visit__world {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.center-visit[data-stage='hall'] .center-visit__world {
+  right: auto;
+  width: 150%;
+  transform: translateX(clamp(-33.333%, calc(33.333% - var(--center-player-x)), 0%));
+}
+
+.center-visit__road,
+.center-visit__driving-car,
+.center-visit__travel-dots,
+.center-visit__parked-car,
+.center-visit__parent,
+.center-visit__receptionist,
+.center-visit__desk,
+.center-visit__bench,
+.center-visit__visitors,
+.center-visit__number,
+.center-visit__hero {
+  position: absolute;
+  image-rendering: pixelated;
+}
+
+.center-visit__road {
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  animation: center-road var(--center-drive-duration) linear both;
+}
+
+.center-visit__driving-car { width: 40%; left: 30%; bottom: 10%; }
+.center-visit__driving-car--second {
+  animation: center-car-wheels 160ms steps(1, end) infinite;
+}
+
+@keyframes center-car-wheels {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+.center-visit__travel-dots {
+  left: 5%;
+  bottom: 4%;
+  padding: .08em .45em;
+  border-radius: .25em;
+  background: #101523d9;
+  color: #fff3da;
+  font: 800 clamp(.9rem, 3cqw, 1.65rem)/1.2 monospace;
+  letter-spacing: .15em;
+}
+.center-visit__travel-dots span {
+  display: block;
+  clip-path: inset(0 66% 0 0);
+  animation: center-travel-dots .9s linear infinite;
+}
+
+@keyframes center-road { to { background-position: -200cqh 0; } }
+@keyframes center-travel-dots {
+  0%, 32.99% { clip-path: inset(0 66% 0 0); }
+  33%, 65.99% { clip-path: inset(0 33% 0 0); }
+  66%, 100% { clip-path: inset(0); }
+}
+
+.center-visit__parked-car {
+  z-index: 3;
+  left: 11%;
+  width: 34%;
+  bottom: 7%;
+}
+
+.center-visit__parent {
+  left: 47.5%;
+  bottom: 12%;
+  height: 41%;
+  z-index: 5;
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.center-visit__hero {
+  z-index: 2;
+  width: calc(var(--standing-hero-width) * .75);
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+}
+.center-visit__hero[data-mirrored='true'] { transform: translateX(-50%) scaleX(-1); }
+.center-visit__hero[data-front='true'] { z-index: 4; }
+.center-visit[data-stage='hall'] .center-visit__world {
+  --center-hall-actor-size: calc(var(--standing-hero-width) * .68);
+}
+
+.center-visit[data-stage='hall'] .center-visit__hero { width: var(--center-hall-actor-size); }
+
+.center-visit__receptionist {
+  z-index: 1;
+  bottom: 33%;
+  height: 31%;
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.center-visit__visitors {
+  width: auto;
+  height: var(--center-hall-actor-size);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.center-visit__bench { z-index: 5; bottom: 0; pointer-events: none; }
+
+.center-visit__desk { z-index: 3; left: 19%; bottom: 26%; width: 14%; }
+
+.center-visit__number {
+  z-index: 1;
+  top: 20.8%;
+  transform: translate(-50%, -50%);
+  color: #422b28;
+  font: 800 clamp(.64rem, 1.8cqw, 1rem)/1 system-ui, sans-serif;
+  text-shadow: 0 1px #e6bf9e;
+}
+
+.center-visit > .morning-scene__thought { background: #151c2a; }
+.center-visit .morning-scene__thought p { color: #fff; }
+
+.center-visit__toast {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(22rem, calc(100% - 16px));
+  padding: .3em .6em;
+  border: 1px solid #cfab85;
+  border-radius: .55em;
+  background: #201921;
+  color: #fff3da;
+  font: 600 .875rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.center-visit__transition {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  background: #07090d;
+  pointer-events: none;
+}
+
+.center-visit[data-stage='drive'] .center-visit__transition {
+  animation: center-drive-fade var(--center-drive-duration) linear both;
+}
+
+.center-visit[data-stage='parking'] .center-visit__transition {
+  animation: center-parking-reveal 500ms ease-out both;
+}
+
+@keyframes center-drive-fade {
+  0%, 100% { opacity: 1; }
+  10%, 87% { opacity: 0; }
+}
+
+@keyframes center-parking-reveal {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.center-visit[data-paused='true'] :is(.center-visit__road, .center-visit__travel-dots span, .center-visit__driving-car--second, .center-visit__transition),
+.morning-weekend[data-paused='true'] { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .center-visit__road { animation: none; }
+  .center-visit__driving-car--second,
+  .center-visit__transition { display: none; }
+}

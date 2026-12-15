@@ -1,0 +1,27 @@
+{
+  "profile": "prototype",
+  "stationId": "BS-09",
+  "district": "Северный",
+  "network": "5G",
+  "projectChannel": "CH-04",
+  "initialChannel": "CH-07",
+  "channels": ["CH-01","CH-02","CH-03","CH-04","CH-05","CH-06","CH-07","CH-08"],
+  "timeTargetSeconds": 240,
+  "diagnosticSeconds": {"power": 2, "connection": 3, "configuration": 3, "coverage": 5},
+  "load": {"start": 50, "step": 50, "stepSeconds": 2, "incident": 300, "target": 500, "holdSeconds": 3},
+  "map": {
+    "viewBox": [0,0,1000,600],
+    "station": [500,540],
+    "radius": 460,
+    "initialHeading": 0,
+    "headingRange": [-15,15],
+    "headingStep": 1,
+    "halfWidthDegrees": 30,
+    "busyHalfWidthDegrees": 24,
+    "streets": [
+      {"name":"Центральная","points":[[390,160],[407,240],[421,300]]},
+      {"name":"Молодёжная","points":[[530,115],[540,218],[546,300]]},
+      {"name":"Парковая","points":[[690,180],[650,245],[610,315]]}
+    ]
+  }
+}

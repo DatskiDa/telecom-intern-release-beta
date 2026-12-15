@@ -1,0 +1,16 @@
+.tuesday-lounge .tuesday-lounge__andrey {
+  left: 22%;
+  top: 85%;
+  height: 42.75%;
+}
+
+.tuesday-lounge .tuesday-lounge__hero {
+  left: 34%;
+  width: 19%;
+  top: 85%;
+  transform: translate(-50%, -100%) scaleX(-1);
+}
+
+.tuesday-lounge .workday-fade[data-direction="in"] {
+  animation-direction: reverse;
+}
