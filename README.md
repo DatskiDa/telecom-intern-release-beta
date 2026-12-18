@@ -4,7 +4,7 @@
 
 Браузерная профориентационная 2D-игра в пиксель-арт стиле о первых днях школьника на стажировке у телеком-инженера. Вместо сухого профориентационного теста игрок проживает историю и решает реальные инженерные задачи — от настройки антенн и Wi-Fi до оптоволокна, DHCP и аварий центрального узла.
 
-**Играть онлайн (ПК и телефон):** https://datskida.github.io/telecom-intern-release-beta/
+**Играть онлайн (ПК и телефон):** https://little-hackathons.github.io/telecom-intern-release-beta/
 
 **Презентация проекта:** [смотреть в браузере (PDF)](presentation/za-predelami-vyshki.pdf) · [скачать (PPTX)](presentation/za-predelami-vyshki.pptx)
 
